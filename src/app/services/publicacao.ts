@@ -20,10 +20,6 @@ export class PublicacaoService {
     return this.http.post<Publicacao>(this.urlApi, publicacao);
   }
 
-  alterarPublicacao(publicacao: Publicacao): Observable<Publicacao> {
-    return this.http.put<Publicacao>(`${this.urlApi}/${publicacao.id}`, publicacao);
-  }
-
   excluirPublicacao(id: string | number): Observable<void> {
     return this.http.delete<void>(`${this.urlApi}/${id}`);
   }

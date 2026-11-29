@@ -1,1 +1,65 @@
-<p>publicacao-formulario works!</p>
+<app-header></app-header>
+
+<div class="pagina">
+    <app-sidebar></app-sidebar>
+
+    <main class="auth-page container-fluid py-4 py-lg-5">
+        @if (post.artist_id) {
+
+        <div class="post-create-layout">
+            <section class="post-create-main">
+                <header class="post-create-heading">
+                    <span class="post-create-eyebrow">MEU RITMO / NOVA PUBLICAÇÃO</span>
+                    <h1>Compartilhe sua batida. </h1>
+                    <p>Tem uma novidade para quem te acompanha?</p>
+                </header>
+
+                <form class="card post-create-card" (ngSubmit)="salvar()" #cadastroForm="ngForm" autocomplete="off">
+                    <div class="card-body">
+
+                        <div class="row g-3 post-fields">
+                            <div class="col-12">
+                                <label class="form-label" for="text">Nova publicação *</label>
+                                <textarea id="text" class="form-control" name="text" rows="4" [(ngModel)]="post.text"
+                                    required></textarea>
+                            </div>
+
+                            <div class="card-body">
+                                <label class="form-label" for="image">Imagem (opicional)</label>
+
+                                <div class="post-image-preview">
+                                    <img *ngIf="post.image" [src]="post.image" alt="Imagem">
+                                    <span *ngIf="post.image.length === 0">Adicione uma imagem</span>
+                                    <span *ngIf="post.image.length > 0">{{ post.image.join(', ') }}</span>
+                                </div>
+
+                                <input id="image" class="form-control" type="file" name="image"
+                                    (change)="onFileSelected($event)">
+                            </div>
+
+                            <div class="post-form-actions">
+                                <div>
+                                    <button class="btn post-delete-btn" type="button" (click)="cancelar()">
+                                        Cancelar
+                                    </button>
+                                </div>
+
+                                <div class="submit-form">
+                                    <button class="btn post-submit-btn" type="submit" [disabled]="!cadastroForm.valid">
+                                        Publicar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        } @else {
+        <p>{{ mensagem }}</p>
+        }
+
+    </main>
+
+</div>

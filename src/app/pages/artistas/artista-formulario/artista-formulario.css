@@ -19,6 +19,33 @@
   padding: 0 clamp(16px, 3vw, 30px);
 }
 
+.nav-tabs {
+  gap: 6px;
+  border-bottom: 1px solid #e7ddd9;
+}
+
+.nav-tabs .nav-link {
+  display: grid;
+  width: 52px;
+  height: 46px;
+  place-items: center;
+  margin-bottom: -1px;
+  border: 1px solid transparent;
+  border-radius: 12px 12px 0 0;
+  color: #81757a;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.nav-tabs .nav-link:hover {
+  color: #a64047;
+}
+
+.nav-tabs .nav-link.active {
+  border-color: #e7ddd9 #e7ddd9 #fff;
+  background: #fff;
+  color: #a64047;
+}
+
 .profile-heading .profile-eyebrow {
   color: #a64047;
   font-size: 0.75rem;
@@ -44,6 +71,7 @@
   gap: 1.25rem;
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid #e7ddd9;
+   border-top: 0;
   border-radius: 20px;
   background: #fff;
   box-shadow: 0 8px 24px rgba(41, 33, 39, 0.06);
@@ -93,9 +121,9 @@
 }
 
 .artist-primary-btn,
-.artist-delete-btn {
-  margin-top: 2rem;
-  margin-left: 1rem;
+.artist-delete-btn, 
+.artist-cancel-btn {
+  margin: 0;
   min-height: 42px;
   padding: 0.6rem 1.25rem;
   border: 0;
@@ -103,6 +131,17 @@
   color: #fff;
   font-weight: 700;
   transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.artist-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.artist-form-actions .btn {
+  min-width: 112px;
 }
 
 .artist-primary-btn {
@@ -127,6 +166,16 @@
 .artist-delete-btn:hover {
   background: #44363f;
   color: #fff;
+}
+
+.artist-cancel-btn {
+  background: #f3d9d2;
+  color: #8f343b;
+}
+
+.artist-cancel-btn:hover {
+  background: #eecac2;
+  color: #8f343b;
 }
 
 .artist-form-alert {

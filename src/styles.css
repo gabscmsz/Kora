@@ -85,3 +85,97 @@ body {
     margin-top: 1.25rem;
   }
 }
+
+.pagina .artist-posts-list {
+  display: grid;
+  min-height: 0;
+  align-content: start;
+  gap: 1.25rem;
+  overflow: visible;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.artist-posts-list .artist-post-card {
+  overflow: hidden;
+  border: 1px solid #e7ddd9;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(41, 33, 39, 0.06);
+}
+
+.artist-posts-list .artist-post-header,
+.artist-posts-list .artist-post-body {
+  padding: 1rem 1.25rem;
+}
+
+.artist-posts-list .artist-post-header {
+  display: flex;
+  min-height: 100px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #f0e9e5;
+  background: #fff;
+}
+
+.artist-posts-list .artist-post-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.artist-posts-list .artist-post-author .artist-post-avatar {
+  display: block;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  aspect-ratio: 1;
+  margin: 0;
+  overflow: hidden;
+  border: 2px solid #f3d9d2;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.artist-posts-list .artist-post-author .username {
+  color: #292127;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.artist-posts-list .artist-post-body p {
+  margin: 0 0 1rem;
+  color: #44363f;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.artist-posts-list .artist-post-body > img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  margin: 0 0 0.75rem !important;
+  border-radius: 14px !important;
+  background: #f8f5f2;
+  object-fit: cover;
+}
+
+.artist-posts-list .artist-post-date {
+  display: block;
+  flex: 0 0 auto;
+  color: #81757a;
+  font-size: 0.8rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  .artist-posts-list .artist-post-header,
+  .artist-posts-list .artist-post-body {
+    padding: 1rem;
+  }
+}

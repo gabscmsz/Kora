@@ -20,8 +20,8 @@ export class Header {
     return this.usuarioLogado?.name || 'Entrar';
   }
 
-  get inicialUsuario(): string {
-    return this.usuarioLogado?.name?.charAt(0).toUpperCase() || '♙';
+  get fotoExibida(): string {
+    return this.usuarioLogado?.name || 'Entrar';
   }
 
   get linkUsuario(): string {

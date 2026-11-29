@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -16,29 +16,24 @@ import { UsuarioService } from '../../../services/usuario.service';
 export class Login {
   private usuarioService = inject(UsuarioService);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
 
-  email = '';
-  password = '';
-  mensagem = '';
-  entrando = false;
+  email: string = '';
+  password: string = '';
+  mensagem: string = '';
 
   entrar(): void {
-    if (this.entrando) {
-      return;
-    }
-
-    this.entrando = true;
     this.mensagem = '';
+
     this.usuarioService.getUsuarios().subscribe({
-      next: (usuarios: Usuario[]) => {
-        const usuario = usuarios.find(item =>
-          item.email.toLowerCase() === this.email.trim().toLowerCase()
-          && item.password === this.password
+      next: (usuarios) => {
+        const usuario = usuarios.find(u =>
+          u.email.toLowerCase() == this.email.trim().toLowerCase() && u.password == this.password
         );
 
         if (!usuario) {
-          this.mensagem = 'E-mail ou senha invalidos.';
-          this.entrando = false;
+          this.mensagem = 'E-mail ou senha inválidos.';
+          this.cdr.detectChanges();
           return;
         }
 
@@ -46,8 +41,8 @@ export class Login {
         this.router.navigate(['/perfil']);
       },
       error: () => {
-        this.mensagem = 'Nao foi possivel realizar o login.';
-        this.entrando = false;
+        this.mensagem = 'Não foi possível realizar o login.';
+        this.cdr.detectChanges();
       }
     });
   }

@@ -2,6 +2,7 @@
 
 <main class="auth-page container-fluid py-4 py-lg-5">
   <div class="row auth-layout align-items-center justify-content-center g-4">
+    
     <div class="col-lg-5 col-xl-4">
       <section class="auth-promo-card">
         <p class="auth-promo-eyebrow">Kora • música local</p>
@@ -53,8 +54,8 @@
           <button
             class="btn login-submit-btn w-100"
             type="submit"
-            [disabled]="!loginForm.valid || entrando">
-            {{ entrando ? 'Entrando...' : 'Entrar' }}
+            [disabled]="!loginForm.valid">
+            {{'Entrar' }}
           </button>
         </div>
       </form>

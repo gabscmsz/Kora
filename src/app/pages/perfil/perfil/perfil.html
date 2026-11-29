@@ -4,101 +4,98 @@
   <app-sidebar></app-sidebar>
 
   <main class="conteudo">
-    <div class="container py-4 py-md-5">
-      <div class="row justify-content-center">
-        <div class="col-lg-8">
-          <header class="profile-heading mb-4">
-            <span class="profile-eyebrow">Meu ritmo</span>
-            <h1>Meu perfil</h1>
-            <p>Conte um pouco sobre você e escolha os sons que quer descobrir.</p>
-          </header>
-          
-          <ul class="nav nav-tabs">
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="/perfil"><svg xmlns="http://www.w3.org/2000/svg" width="16"
-                  height="16" fill="currentColor" class="bi bi-person-bounding-box" viewBox="0 0 16 16">
+    <div class="row g3">
+      <div class="col-md-12">
+        <section class="profile-card profile-widget-shell">
+
+          <div class=" row card widget-user mb-0">
+
+            <div class="widget-user-header text-bg-primary">
+              <div class="widget-user-image">
+                <img class="rounded-circle" src="../assets/img/user3-128x128.jpg" alt="">
+              </div>
+              <div class="widget-user-details">
+                <h3 class="widget-user-username">{{usuario?.name}}</h3>
+                <h5 class="widget-user-desc">{{usuario?.city}} - {{usuario?.state}}</h5>
+              </div>
+              <button class="btn profile-edit-btn" type="button" routerLink="/perfil/editar">
+                Editar <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                  class="bi bi-pencil" viewBox="0 0 16 16">
                   <path
-                    d="M1.5 1a.5.5 0 0 0-.5.5v3a.5.5 0 0 1-1 0v-3A1.5 1.5 0 0 1 1.5 0h3a.5.5 0 0 1 0 1zM11 .5a.5.5 0 0 1 .5-.5h3A1.5 1.5 0 0 1 16 1.5v3a.5.5 0 0 1-1 0v-3a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 1-.5-.5M.5 11a.5.5 0 0 1 .5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 1 0 1h-3A1.5 1.5 0 0 1 0 14.5v-3a.5.5 0 0 1 .5-.5m15 0a.5.5 0 0 1 .5.5v3a1.5 1.5 0 0 1-1.5 1.5h-3a.5.5 0 0 1 0-1h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 1 .5-.5" />
-                  <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm8-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
-                </svg></a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link"
-                [routerLink]="artistaId ? ['/artistas', artistaId, 'editar'] : ['/artistas/novo']"><svg xmlns="http://www.w3.org/2000/svg" width="16"
-                  height="16" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
-                  <path
-                    d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
-                </svg></a>
-            </li>
-          </ul>
-          <form *ngIf="usuario; else perfilDesconectado" class="card profile-card" (ngSubmit)="salvar()"
-            #perfilForm="ngForm">
-            <div class="card-body">
-              <div class="row g-3">
-                <div class="col-md-6">
-                  <label class="form-label" for="username">Nome de usuario</label>
-                  <input id="username" class="form-control" name="username" [(ngModel)]="usuario.username" required>
-                </div>
+                    d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325" />
+                </svg>
+              </button>
+            </div>
 
-                <div class="col-md-6">
-                  <label class="form-label" for="name">Nome</label>
-                  <input id="name" class="form-control" name="name" [(ngModel)]="usuario.name" required>
+            <div class="card-footer">
+              <div class="description-block">
+                <div class="profile-fav-genres">
+                  @for (genre of usuario?.fav_genres; track genre) {
+                  <span class="profile-fav-genre">{{ genre }}</span>}
                 </div>
-
-                <div class="col-12">
-                  <label class="form-label" for="email">E-mail</label>
-                  <input id="email" class="form-control" type="email" name="email" [(ngModel)]="usuario.email" required>
-                </div>
-
-                <div class="col-md-8">
-                  <label class="form-label" for="city">Cidade</label>
-                  <input id="city" class="form-control" name="city" [(ngModel)]="usuario.city" required>
-                </div>
-
-                <div class="col-md-4">
-                  <label class="form-label" for="state">Estado</label>
-                  <ng-select inputId="state" name="estado-UF" [items]="estados" [multiple]="false"
-                    [closeOnSelect]="true" [addTag]="true" addTagText="Adicionar" notFoundText="Nenhum resultado"
-                    placeholder="UF" [(ngModel)]="usuario.estado">
-                  </ng-select>
-                </div>
-
-                <div class="col-12">
-                  <label class="form-label" for="favoriteGenres">Generos favoritos</label>
-                  <ng-select inputId="favoriteGenres" name="fav_genres" [items]="generosDisponiveis" [multiple]="true"
-                    [closeOnSelect]="false" [addTag]="true" addTagText="Adicionar" notFoundText="Nenhum resultado"
-                    placeholder="Selecione ou digite seus generos favoritos" [(ngModel)]="usuario.fav_genres">
-                  </ng-select>
-                  <div class="form-text">Esses generos ajudam a personalizar suas descobertas.</div>
-                </div>
-
-                <div class="col-12 d-flex flex-wrap gap-2 pt-2">
-                  <button class="btn profile-save-btn" type="submit" [disabled]="!perfilForm.valid || salvando">
-                    {{ salvando ? 'Salvando...' : 'Salvar perfil' }}
-                  </button>
-                  <button class="btn profile-logout-btn" type="button" (click)="sair()">
-                    Sair
-                  </button>
-                </div>
+                <span class="description-text">Gêneros favoritos</span>
               </div>
             </div>
-          </form>
-
-          <ng-template #perfilDesconectado>
-            <div class="card profile-card">
-              <div class="card-body">
-                <p class="mb-3">Entre na sua conta para ver e editar seu perfil.</p>
-                <a class="btn profile-save-btn" routerLink="/login">Entrar</a>
-              </div>
-            </div>
-          </ng-template>
-
-          <div *ngIf="mensagem" class="alert mt-3" [class.alert-success]="mensagem === 'Perfil atualizado.'"
-            [class.alert-danger]="mensagem !== 'Perfil atualizado.'">
-            {{ mensagem }}
           </div>
-        </div>
+        </section>
       </div>
+
+      <div class="col-md-8">
+        <section class="profile-card">
+
+        </section>
+      </div>
+
+      <div class="col-md-4">
+        <section class="profile-side-card">
+          <span class="profile-eyebrow">SEU PERFIL ARTÍSTICO</span>
+
+          @if (artistaId) {
+
+          <div class="row">
+            <div class="col-md-4 artist-icon-image">
+              <img class="rounded-circle" [src]="artistaFoto || '/assets/img/user3-128x128.jpg'"
+                [alt]="artistaName || 'Foto do artista'">
+            </div>
+
+            <div class="col-md-8">
+              <h2>{{artistaName}}</h2>
+              <p>
+                @for (genre of artistaGenres; track genre) {
+                {{ genre }},
+                }
+              </p>
+            </div>
+
+          </div>
+
+
+          <button class="btn profile-artist-btn" type="button" [routerLink]="['/artistas', artistaId]">
+            Gerenciar perfil de artista
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="10" fill="currentColor"
+              class="bi bi-arrow-up-right" viewBox="0 0 16 16">
+              <path fill-rule="evenodd"
+                d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z" />
+            </svg>
+          </button>
+          }
+          @else {
+          <h2>Seu som tem lugar aqui</h2>
+          <p>Crie seu perfil e apresente sua música para a cena local.</p>
+          <button class="btn profile-artist-btn" type="button" routerLink="/perfil-artista">
+            Quero ser artista
+          </button>
+          }
+        </section>
+        <section class="profile-side-card">
+          <button class="btn profile-logout-btn" type="button" (click)="sair()">
+            Sair
+          </button>
+        </section>
+      </div>
+
     </div>
   </main>
 </div>
+<br>
+<footer></footer>

@@ -10,6 +10,7 @@ import { PublicacaoFormulario } from './pages/publicacoes/publicacao-formulario/
 import { Login } from './pages/autenticacao/login/login';
 import { Cadastro } from './pages/autenticacao/cadastro/cadastro';
 import { Perfil } from './pages/perfil/perfil/perfil';
+import { EditarPerfil } from './pages/perfil/editar-perfil/editar-perfil';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -17,6 +18,7 @@ export const routes: Routes = [
   { path: 'artistas/novo', component: ArtistaFormulario },
   { path: 'artistas/:id/editar', component: ArtistaFormulario },
   { path: 'artistas/:id', component: ArtistaDetalhe },
+  { path: 'perfil-artista', component: ArtistaFormulario },
   { path: 'eventos', component: Eventos },
   { path: 'eventos/novo', component: EventoFormulario },
   { path: 'eventos/:id/editar', component: EventoFormulario },
@@ -24,6 +26,7 @@ export const routes: Routes = [
   { path: 'publicacoes/nova', component: PublicacaoFormulario },
   { path: 'login', component: Login },
   { path: 'cadastro', component: Cadastro },
+  { path: 'perfil/editar', component: EditarPerfil },
   { path: 'perfil', component: Perfil },
   { path: '**', redirectTo: '' }
 ];

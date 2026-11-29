@@ -19,7 +19,21 @@
   padding: 0 clamp(16px, 3vw, 30px);
 }
 
-.profile-heading .profile-eyebrow {
+.profile-card,
+.profile-side-card {
+  display: flex;
+  min-height: 410px;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border-radius: 24px;
+  background: #e86c63;
+  color: #292127;
+  margin-top: 1.5rem;
+}
+
+.login-heading .login-eyebrow {
   color: #a64047;
   font-size: 0.75rem;
   font-weight: 700;
@@ -27,7 +41,7 @@
   text-transform: uppercase;
 }
 
-.profile-heading h1 {
+.login-heading h1 {
   margin: 0.35rem 0;
   color: #292127;
   font-family: 'Bricolage Grotesque', Arial, sans-serif;
@@ -35,101 +49,388 @@
   font-weight: 700;
 }
 
-.profile-heading p {
+.login-heading p {
   margin: 0;
   color: #67595f;
 }
 
-.profile-card {
-  border: 1px solid #e7ddd9;
-  border-radius: 20px;
-  background: #fff;
-  box-shadow: 0 8px 24px rgba(41, 33, 39, 0.06);
+.login-card {
+  width: 75%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
-.profile-card .card-body {
-  padding: clamp(1.25rem, 3vw, 2rem);
+.login-card .card-body {
+  padding: 0;
 }
 
-.profile-card .form-label {
+.login-card .form-label {
   color: #292127;
   font-size: 0.875rem;
   font-weight: 600;
 }
 
-.profile-card .form-control {
-  min-height: 44px;
+.login-card .form-control {
+  min-height: 46px;
   border-color: #e7ddd9;
   border-radius: 12px;
   color: #292127;
 }
 
-.profile-card .form-control:focus {
+.login-card .form-control:focus {
   border-color: #e86c63;
   box-shadow: 0 0 0 0.2rem rgba(232, 108, 99, 0.18);
 }
 
-.profile-card .form-text {
-  color: #81757a;
-}
-
-:host ::ng-deep .profile-card .ng-select .ng-select-container {
+.login-submit-btn {
   min-height: 44px;
-  border-color: #e7ddd9;
-  border-radius: 12px;
-}
-
-:host ::ng-deep .profile-card .ng-select.ng-select-focused .ng-select-container {
-  border-color: #e86c63;
-  box-shadow: 0 0 0 0.2rem rgba(232, 108, 99, 0.18);
-}
-
-:host ::ng-deep .profile-card .ng-select .ng-value {
-  border-radius: 999px;
-  background: #f3d9d2;
-  color: #292127;
-}
-
-.profile-save-btn,
-.profile-logout-btn {
-  min-height: 42px;
-  padding: 0.6rem 1.25rem;
   border: 0;
   border-radius: 999px;
+  background: #a64047;
+  color: #fff;
   font-weight: 700;
 }
 
-.profile-save-btn {
-  background: #a64047;
-  color: #fff;
-}
-
-.profile-save-btn:hover:not(:disabled) {
+.login-submit-btn:hover:not(:disabled) {
   background: #8f343b;
   color: #fff;
 }
 
-.profile-save-btn:disabled {
+.login-submit-btn:disabled {
   background: #c9a1a1;
   color: #fff;
 }
 
-.profile-logout-btn {
-  background: #f3d9d2;
+.login-alert {
+  width: 75%;
+  margin-right: 0;
+  margin-left: 0;
+  border-color: #f0c7c1;
+  border-radius: 14px;
+  background: #f9e6e2;
   color: #8f343b;
 }
 
+.login-signup {
+  width: 75%;
+  margin-right: 0;
+  margin-left: 0;
+  color: #67595f;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.login-signup a {
+  color: #a64047;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-signup a:hover {
+  color: #8f343b;
+  text-decoration: underline;
+}
+
+.profile-view-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.profile-artist-btn {
+  min-height: 42px;
+  padding: 0.6rem 1.25rem;
+  border: 1px solid #e7ddd9;
+  border-radius: 999px;
+  background: #fff;
+  color: #8f343b;
+  font-weight: 700;
+}
+
+.profile-artist-btn:hover {
+  border-color: #eecac2;
+  background: #f9e6e2;
+  color: #8f343b;
+}
+
+.profile-edit-btn,
+.profile-logout-btn,
+.profile-artist-btn {
+  margin-top: 2rem;
+  margin-left: 1rem;
+  min-height: 42px;
+  padding: 0.6rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.profile-logout-btn {
+  background: #292127;
+}
+
 .profile-logout-btn:hover {
+  background: #44363f;
+  color: #fff;
+}
+
+.profile-artist-btn {
+  background: #a64047;
+  color: #fff;
+}
+
+.profile-artist-btn:hover:not(:disabled) {
+  background: #8f343b;
+  color: #fff;
+}
+
+.profile-artist-btn:disabled {
+  background: #c9a1a1;
+  color: #fff;
+}
+
+.profile-edit-btn {
+  background: #f3d9d2;
+  color: #8f343b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.profile-edit-btn svg {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.profile-edit-btn:hover {
   background: #eecac2;
   color: #8f343b;
 }
 
-.alert {
-  border-radius: 14px;
+.profile-widget-shell {
+  display: block;
+  min-height: 0;
+  overflow: visible;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  margin-top: 1.5rem;
 }
 
-@media (max-width: 750px) {
-  .pagina {
-    flex-direction: column;
+.widget-user {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e7ddd9;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(41, 33, 39, 0.08);
+}
+
+.widget-user-header.text-bg-primary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 24px;
+  min-height: 160px;
+  padding: clamp(24px, 4vw, 36px);
+  background-color: #e86c63 !important
+}
+
+.widget-user-details {
+  min-width: 0;
+}
+
+.widget-user-username {
+  margin: 0;
+  color: #fff;
+  font-family: 'Bricolage Grotesque', Arial, sans-serif;
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  font-weight: 700;
+}
+
+.widget-user-desc {
+  margin-top: 6px;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.widget-user-image {
+  grid-column: 1;
+}
+
+.widget-user-image img {
+  display: block;
+  width: 112px;
+  height: 112px;
+  border: 2px solid #fff;
+  background: #f3d9d2;
+  object-fit: cover;
+}
+
+.widget-user-header .profile-edit-btn {
+  grid-column: 3;
+  margin: 0;
+}
+
+.widget-user .card-footer {
+  padding: 24px 12px 20px;
+  border: 0;
+  background: #fff;
+}
+
+.widget-user .card-footer .row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+
+.widget-user .card-footer [class*='col-'] {
+  width: auto;
+  max-width: none;
+  padding: 8px 12px;
+  border-right: 1px solid #eee6e2;
+}
+
+.widget-user .card-footer [class*='col-']:last-child {
+  border-right: 0;
+}
+
+.widget-user .description-block {
+  text-align: center;
+}
+
+.widget-user .description-header {
+  margin: 0 0 4px;
+  color: #292127;
+  font-family: 'Bricolage Grotesque', Arial, sans-serif;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 700;
+}
+
+.widget-user .profile-fav-genres {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.widget-user .profile-fav-genre {
+  padding: 5px 12px;
+  border: 1px solid #f0c7c1;
+  border-radius: 999px;
+  background: #f9e6e2;
+  color: #8f343b;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.widget-user .profile-no-genres {
+  color: #81757a;
+  font-size: 0.875rem;
+}
+
+.widget-user .description-text {
+  color: #81757a;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+@media (max-width: 575.98px) {
+  .widget-user-header.text-bg-primary {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 14px;
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .widget-user-header .profile-edit-btn {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 12px;
+  }
+
+  .widget-user-image img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .widget-user-username {
+    font-size: 1.35rem;
+  }
+
+  .widget-user .card-footer {
+    padding: 14px 6px;
+  }
+
+  .widget-user .card-footer [class*='col-'] {
+    padding: 8px 4px;
+  }
+
+  .widget-user .description-text {
+    font-size: 0.65rem;
+  }
+
+}
+
+.profile-side-card{
+  border: #e7ddd9 solid 1px;
+  background-color: #fff;
+  min-height: 290px;
+}
+
+.profile-side-card .profile-eyebrow {
+  color: #a64047;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.profile-side-card h2 {
+  margin: 0.35rem 0;
+  padding-left: 1rem;
+  color: #292127;
+  font-family: 'Bricolage Grotesque', Arial, sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  font-weight: 700;
+}
+
+.profile-side-card p {
+  margin: 0;
+  padding-left: 1rem;
+  color: #67595f;
+}
+
+.artist-icon-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.artist-icon-image img {
+  display: block;
+  width: 112px;
+  height: 112px;
+  min-width: 112px;
+  max-width: none;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f3d9d2;
+  object-fit: cover;
+}
+
+@media (max-width: 767.98px) {
+  .artist-icon-image {
+    margin-bottom: 1rem;
   }
 }
