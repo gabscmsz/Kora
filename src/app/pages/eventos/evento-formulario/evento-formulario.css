@@ -343,3 +343,13 @@
     margin-left: 0;
     text-align: center;
 }
+
+.close-btn {
+    display: inline-flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+.close-btn:hover{
+    background-color: #e7ddd9;
+}

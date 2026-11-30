@@ -41,8 +41,38 @@
       </div>
 
       <div class="col-md-8">
-        <section class="profile-card">
+        <br>
+        <ul class="nav nav-tabs">
+          <li class="nav-item">
+            <a class="nav-link active" routerLink="" aria-label="Postagens">
+              Artistas Curtidos
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="" aria-label="Eventos">
+              Eventos salvos
+            </a>
+          </li>
+        </ul>
+        <br>
+        <section>
+          <div class="row gap-4">
 
+            <div class="col-md-3">
+              <a [routerLink]="['/artistas/', ]">
+                <div class="row card-artist-liked">
+                  <div class="widget-liked-image col-md-5 ">
+                    <img class="rounded-circle" src="../assets/img/user3-128x128.jpg" alt="">
+                  </div>
+                  <div class="col-md-6">
+                    <p>Nome</p>
+                    <p>Generos</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+          </div>
         </section>
       </div>
 

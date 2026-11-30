@@ -157,6 +157,7 @@
 }
 
 .profile-edit-btn,
+.profile-new-post-btn,
 .profile-like-btn,
 .profile-logout-btn,
 .profile-artist-btn {
@@ -208,7 +209,8 @@
   white-space: nowrap;
 }
 
-.profile-edit-btn {
+.profile-edit-btn,
+.profile-new-post-btn {
   background: #f3d9d2;
   color: #8f343b;
   display: flex;
@@ -216,12 +218,23 @@
   margin-left: auto;
 }
 
+.profile-new-post-btn{
+background: #8f343b;
+color: #fff;
+}
+
+.profile-new-post-btn:hover {
+  background: #a64047;
+  color: #f3d9d2;
+}
+
 .profile-edit-btn:hover {
   background: #eecac2;
   color: #8f343b;
 }
 
-.profile-edit-btn {
+.profile-edit-btn
+ {
   display: inline-flex;
   align-items: center;
   justify-content: center;

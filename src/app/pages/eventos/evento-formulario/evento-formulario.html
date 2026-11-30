@@ -13,7 +13,21 @@
 
         <form class="card event-create-card" (ngSubmit)="salvar()" #cadastroForm="ngForm" autocomplete="off">
           <div class="card-body">
-            <h2>Sobre o evento</h2>
+            <div class="row">
+              <div class="col-md-11">
+                <h2>Sobre o evento</h2>
+              </div>
+              <div class="col-md-1">
+                <button class="btn close-btn" [routerLink]="['/perfil']">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x"
+                    viewBox="0 0 16 16">
+                    <path
+                      d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
 
             <div class="row g-3 event-fields">
               <div class="col-md-12">
@@ -23,32 +37,11 @@
 
               <div class="col-md-6">
                 <label class="form-label" for="artist_ids">Artistas / projeto *</label>
-                <ng-select 
-                  inputId="artist_ids" 
-                  name="artist_ids" 
-                  [items]="artistasDisponiveis"
-                  bindLabel="nome" 
-                  bindValue="id" 
-                  [multiple]="true" 
-                  [closeOnSelect]="false"
-                  [searchable]="true" 
-                  [searchFn]="buscarArtista" 
-                  notFoundText="Nenhum artista encontrado"
-                  [addTag]="criarArtistaSemConta"
-                  addTagText="Adicionar"
-                  [clearable]="false"
-                  [(ngModel)]="evento.artist_ids" required>
-                  <ng-template ng-option-tmp let-artista="item">
-                    <div class="artist-option">
-                      <strong>{{ artista.nome }}</strong>
-                      <span>{{ artista.usuario }}</span>
-                    </div>
-                  </ng-template>
-                  <ng-template ng-label-tmp let-artista="item">
-                    {{ artista.nome }} <span class="artist-label-user">{{ artista.usuario }}</span>
-                  </ng-template>
+                <ng-select inputId="artist_ids" name="artist_ids" [items]="artistas" bindLabel="stage_name"
+                  bindValue="id" [multiple]="true" [closeOnSelect]="false" notFoundText="Nenhum artista encontrado"
+                  [clearable]="false" [(ngModel)]="evento.artist_ids" required>
                 </ng-select>
-                <div class="form-text">Vincule artistas cadastrados pelo nome artístico ou pelo &#64; da conta.</div>
+                <div class="form-text">Vincule artistas cadastrados pelo nome artístico.</div>
               </div>
 
               <div class="col-md-6">
@@ -61,7 +54,7 @@
               </div>
 
               <div class="col-12">
-                <label class="form-label" for="description">Descrição</label>
+                <label class="form-label" for="description">Descrição *</label>
                 <textarea id="description" class="form-control" name="description" rows="4"
                   [(ngModel)]="evento.description" required></textarea>
               </div>
@@ -84,8 +77,7 @@
               <div class="col-md-4">
                 <label class="form-label" for="state">Estado *</label>
                 <ng-select inputId="state" name="estado-UF" [items]="estados" [multiple]="false" [closeOnSelect]="true"
-                  [addTag]="true" addTagText="Adicionar" notFoundText="Nenhum resultado"
-                  [(ngModel)]="evento.state">
+                  [addTag]="true" addTagText="Adicionar" notFoundText="Nenhum resultado" [(ngModel)]="evento.state">
                 </ng-select>
               </div>
 
@@ -104,8 +96,8 @@
                 <label class="form-label" for="ticket_price">Preço *</label>
                 <div class="input-group event-price">
                   <span class="input-group-text">R$</span>
-                  <input id="ticket_price" type="number" min="0" step="0.01" class="form-control"
-                    name="ticket_price" [(ngModel)]="preco" required>
+                  <input id="ticket_price" type="number" min="0" step="0.01" class="form-control" name="ticket_price"
+                    [(ngModel)]="evento.price" required>
                 </div>
               </div>
 
@@ -120,16 +112,18 @@
               <button class="btn event-create-submit-btn" type="submit" [disabled]="!cadastroForm.valid">
                 {{ evento.id ? 'Salvar alterações' : 'Publicar evento' }}
               </button>
-              <button class="btn event-delete-btn" type="button" *ngIf="evento.id" (click)="excluir()">
+              @if (evento.id) {
+              <button class="btn event-delete-btn" type="button" (click)="excluir()">
                 Excluir
               </button>
+              }
             </div>
           </div>
         </form>
 
-        <div class="alert event-create-alert mt-3" *ngIf="mensagem" role="alert">
-          {{ mensagem }}
-        </div>
+        @if (mensagem) {
+        <div class="alert event-create-alert mt-3" role="alert">{{ mensagem }}</div>
+        }
       </section>
 
       <aside class="event-create-aside">
@@ -138,12 +132,15 @@
             <label class="form-label" for="cover">Capa do evento *</label>
 
             <div class="event-cover-preview">
-              <img *ngIf="evento.cover" [src]="evento.cover" alt="Capa do evento">
-              <span *ngIf="!evento.cover">Adicione uma imagem</span>
+              @if (evento.cover) {
+              <img [src]="evento.cover" alt="Capa do evento">
+              } @else {
+              <span>Adicione uma imagem</span>
+              }
             </div>
 
-            <input id="cover" class="form-control" type="file" name="cover"
-              (change)="onFileSelected($event)" [required]="!evento.id">
+            <input id="cover" class="form-control" type="file" name="cover" accept="image/*"
+              (change)="carregarCapa($event)" [required]="!evento.id">
           </div>
         </div>
 
@@ -160,5 +157,4 @@
       </aside>
     </div>
   </main>
-  
 </div>

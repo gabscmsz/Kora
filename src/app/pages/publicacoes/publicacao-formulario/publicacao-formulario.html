@@ -39,7 +39,7 @@
 
                             <div class="post-form-actions">
                                 <div>
-                                    <button class="btn post-delete-btn" type="button" (click)="cancelar()">
+                                    <button class="btn post-delete-btn" type="button" [routerLink]="['/artistas', post.artist_id]">
                                         Cancelar
                                     </button>
                                 </div>

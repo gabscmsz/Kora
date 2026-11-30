@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Publicacao } from '../../../models/publicacao.model';
 import { Usuario } from '../../../models/usuario.model';
 import { ArtistaService } from '../../../services/artista';
@@ -10,7 +10,7 @@ import { Sidebar } from '../../../components/sidebar/sidebar';
 import { Footer } from '../../../components/footer/footer';
 
 @Component({
-  imports: [Header, Sidebar, Footer, FormsModule],
+  imports: [Header, Sidebar, Footer, FormsModule, RouterLink],
   selector: 'app-publicacao-formulario',
   styleUrl: './publicacao-formulario.css',
   templateUrl: './publicacao-formulario.html',

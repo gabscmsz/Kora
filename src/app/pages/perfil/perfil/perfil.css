@@ -261,17 +261,23 @@
   font-size: 0.95rem;
 }
 
-.widget-user-image {
+.widget-user-image,
+.widget-liked-image {
   grid-column: 1;
 }
 
-.widget-user-image img {
+.widget-user-image img,
+.widget-liked-image img {
   display: block;
   width: 112px;
   height: 112px;
   border: 2px solid #fff;
   background: #f3d9d2;
   object-fit: cover;
+}
+
+.widget-liked-image {
+  margin-bottom: 2rem;
 }
 
 .widget-user-header .profile-edit-btn {
@@ -381,10 +387,29 @@
 
 }
 
-.profile-side-card{
+.profile-side-card,
+.card-artist-liked {
   border: #e7ddd9 solid 1px;
   background-color: #fff;
   min-height: 290px;
+}
+
+.card-artist-liked {
+  margin-top: 1rem;
+  padding-top: 20px;
+  padding-right: 10px;
+  min-height: 160px;
+  min-width: 240px;
+  border-radius: 20px;
+}
+
+.card-artist-liked p {
+  margin: 0.35rem 0;
+  padding-left: 1rem;
+  color: #292127;
+  font-family: 'Bricolage Grotesque', Arial, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .profile-side-card .profile-eyebrow {
@@ -433,4 +458,31 @@
   .artist-icon-image {
     margin-bottom: 1rem;
   }
+}
+
+.nav-tabs {
+  gap: 6px;
+  border-bottom: 1px solid #e7ddd9;
+}
+
+.nav-tabs .nav-link {
+  display: grid;
+  height: 46px;
+  place-items: center;
+  margin-bottom: -1px;
+  border: 1px solid transparent;
+  border-radius: 12px 12px 0 0;
+  color: #81757a;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.nav-tabs .nav-link:hover {
+  color: #a64047;
+}
+
+.nav-tabs .nav-link.active {
+  border-color: #e7ddd9 #e7ddd9 #f8f5f2;
+  font-weight: 600;
+  background-color: #f8f5f2;
+  color: #a64047;
 }

@@ -42,9 +42,7 @@
         "Pop",
         "MPB"
       ],
-      "artists_liked": [
-        
-      ],
+      "artists_liked": [],
       "id": "Laq2rBh8hR4",
       "estado": "MG"
     }
@@ -52,7 +50,7 @@
   "artistas": [
     {
       "user_id": "2",
-      "stage_name": "Artista",
+      "stage_name": "Artista 1",
       "bio": "Minha história",
       "photo": "",
       "city": "Rio de Janeiro",
@@ -83,91 +81,6 @@
       "instagram": "https://www.instagram.com/yvesntual",
       "likes": 0,
       "id": "T9D_YaokMD4"
-    },
-    {
-      "user_id": "Laq2rBh8hR4",
-      "stage_name": "Novo Artista",
-      "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-      "photo": "",
-      "city": "São Paulo",
-      "state": "SP",
-      "genres": [
-        "Samba",
-        "Blues",
-        "Eletronica"
-      ],
-      "spotify": "",
-      "instagram": "",
-      "likes": 0,
-      "id": "rkOS0tENKW4"
-    },
-    {
-      "user_id": "Laq2rBh8hR4",
-      "stage_name": "Novo Artista",
-      "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-      "photo": "",
-      "city": "Contagem",
-      "state": "MG",
-      "genres": [
-        "Samba",
-        "Blues",
-        "Eletronica"
-      ],
-      "spotify": "",
-      "instagram": "",
-      "likes": 0,
-      "id": "_C6hhjbDNNo"
-    },
-    {
-      "user_id": "Laq2rBh8hR4",
-      "stage_name": "Novo Artista",
-      "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-      "photo": "",
-      "city": "São Paulo",
-      "state": "SP",
-      "genres": [
-        "Samba",
-        "Blues",
-        "Eletronica"
-      ],
-      "spotify": "",
-      "instagram": "",
-      "likes": 0,
-      "id": "kBbprqPn0PU"
-    },
-    {
-      "user_id": "Laq2rBh8hR4",
-      "stage_name": "Novo Artista",
-      "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-      "photo": "",
-      "city": "Contagem",
-      "state": "MG",
-      "genres": [
-        "Samba",
-        "Blues",
-        "Eletronica"
-      ],
-      "spotify": "",
-      "instagram": "",
-      "likes": 0,
-      "id": "xrN2AxXYpoU"
-    },
-    {
-      "user_id": "Laq2rBh8hR4",
-      "stage_name": "Novo Artista",
-      "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-      "photo": "",
-      "city": "Contagem",
-      "state": "MG",
-      "genres": [
-        "Samba",
-        "Blues",
-        "Eletronica"
-      ],
-      "spotify": "",
-      "instagram": "",
-      "likes": 0,
-      "id": "nQ_yMJD5cyc"
     }
   ],
   "eventos": [
@@ -191,6 +104,28 @@
       "address": "Endereço completo",
       "price": 25,
       "ticket_link": ""
+    },
+    {
+      "owner_id": "",
+      "artist_ids": [
+        "T9D_YaokMD4"
+      ],
+      "name": "Novo Evento",
+      "description": "Descrição do evento",
+      "cover": "",
+      "genres": [
+        "Rock",
+        "Sertanejo"
+      ],
+      "city": "Belo Horizonte",
+      "state": "MG",
+      "date": "2026-11-27",
+      "time": "14:50",
+      "venue": "Nome do local",
+      "address": "Endereço",
+      "price": 0,
+      "ticket_link": "",
+      "id": "FG-pOtFieIA"
     }
   ],
   "publicacoes": [
@@ -204,15 +139,6 @@
       "likes": 0
     },
     {
-      "id": "sMlPjlQm4FE",
-      "artist_id": "T9D_YaokMD4",
-      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-      "image": [],
-      "date": "2026-11-29",
-      "time": "13:46",
-      "likes": 0
-    },
-    {
       "id": "sIaiJ29XtXQ",
       "artist_id": "T9D_YaokMD4",
       "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
@@ -220,16 +146,15 @@
       "date": "2026-11-29",
       "time": "13:47",
       "likes": 0
-    }
-  ],
-  "comentarios": [
+    },
     {
-      "id": "1",
-      "post_id": "1",
-      "user_id": "1",
-      "text": "Texto do comentário",
-      "date": "2026-11-18",
-      "time": "14:23"
+      "id": "N8H46AJtPhA",
+      "artist_id": "T9D_YaokMD4",
+      "text": "Nova publicação",
+      "image": [],
+      "date": "2026-11-30",
+      "time": "07:56",
+      "likes": 0
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

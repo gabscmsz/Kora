@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Header } from '../../../components/header/header';
 import { Sidebar } from '../../../components/sidebar/sidebar';
 import { Evento } from '../../../models/evento.model';
@@ -11,7 +11,7 @@ import { EventoService } from '../../../services/evento';
 import { ArtistaService } from '../../../services/artista';
 
 @Component({
-  imports: [FormsModule, NgSelectModule, Header, Sidebar],
+  imports: [FormsModule, NgSelectModule, Header, Sidebar, RouterLink],
   selector: 'app-evento-formulario',
   styleUrl: './evento-formulario.css',
   templateUrl: './evento-formulario.html',
@@ -24,9 +24,19 @@ export class EventoFormulario implements OnInit {
   private cdr = inject(ChangeDetectorRef);
 
   evento: Evento = {
-    owner_id: '', artist_ids: [], name: '', description: '', cover: '',
-    genres: [], city: '', state: '', date: '', time: '', venue: '',
-    address: '', price: 0, ticket_link: '',
+    owner_id: '', 
+    artist_ids: [], 
+    name: '', 
+    description: '', 
+    cover: '',
+    genres: [], 
+    city: '', state: '', 
+    date: '', 
+    time: '', 
+    venue: '',
+    address: '', 
+    price: 0, 
+    ticket_link: '',
   };
 
   artistas: Artista[] = [];
@@ -59,7 +69,6 @@ export class EventoFormulario implements OnInit {
       const usuarioSalvo = sessionStorage.getItem('usuarioLogado');
       if (usuarioSalvo) {
         const usuario: Usuario = JSON.parse(usuarioSalvo);
-        this.evento.owner_id = usuario.id!;
       }
     }
   }
