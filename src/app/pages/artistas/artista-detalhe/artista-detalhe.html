@@ -110,20 +110,23 @@
                 </section>
             </div>
 
+
             <div class="col-md-8">
                 <br>
                 <ul class="nav nav-tabs">
                     <li class="nav-item">
-                        <a class="nav-link active" routerLink="" aria-label="Postagens">
+                        <button class="nav-link active" [class.active]="nav_posts" (click)="exibirPosts()">
                             Publicações
-                        </a>
+                        </button>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" routerLink="" aria-label="Eventos">
+                        <button class="nav-link" [class.active]="!nav_posts" (click)="exibirEventos()">
                             Eventos
-                        </a>
+                        </button>
                     </li>
                 </ul>
+
+                @if (nav_posts){
                 @for (post of artistaPosts; track post.id) {
                 <div class="profile-card artist-posts-list card mb-0 artist-post-card">
                     <div class="card-header artist-post-header">
@@ -139,6 +142,9 @@
                         <img class="img-fluid rounded mb-3" src="../assets/img/photo1.png" alt="">
                     </div>
                 </div>
+                }
+                }@else {
+                    <p>Teste</p>
                 }
             </div>
 
@@ -160,12 +166,15 @@
                     <a class="btn profile-artist-btn" routerLink="/artistas">Voltar para artistas</a>
                     }
                 </section>
+                @if (ehDonoDoPerfil) {
                 <section class="profile-side-card">
                     <button class="btn profile-logout-btn" type="button" [routerLink]="['/eventos/novo']">
                         Criar novo evento
                     </button>
                 </section>
+                }
             </div>
+
         </div>
         }
     </main>

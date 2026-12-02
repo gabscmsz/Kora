@@ -69,8 +69,26 @@ export class EventoFormulario implements OnInit {
       const usuarioSalvo = sessionStorage.getItem('usuarioLogado');
       if (usuarioSalvo) {
         const usuario: Usuario = JSON.parse(usuarioSalvo);
+      
+        this.artistaService.getArtistas().subscribe({
+          next: (artistas) => {
+            const artista = artistas.find(
+              (artista: Artista) => artista?.user_id == usuario.id
+            );
+
+            if(artista) {
+              this.evento.owner_id = artista.id!;
+            }
+            this.cdr.detectChanges();
+          },
+          error: () => {
+            this.mensagem = 'Não foi possível carregar seus dados.';
+            this.cdr.detectChanges();
+          }
+        })
       }
     }
+
   }
 
   salvar(): void {

@@ -12,9 +12,7 @@
         "Pop",
         "Sertanejo"
       ],
-      "artists_liked": [
-        "1"
-      ]
+      "artists_liked": []
     },
     {
       "id": "2",
@@ -42,13 +40,79 @@
         "Pop",
         "MPB"
       ],
-      "artists_liked": [],
+      "artists_liked": [
+        "DpA2fjNlfZk",
+        "ART003",
+        "ART004",
+        "ART005",
+        "ART006"
+      ],
       "id": "Laq2rBh8hR4",
       "estado": "MG"
+    },
+    {
+      "id": "4",
+      "username": "@marina_s",
+      "name": "Marina Souza",
+      "email": "marina@mail.com",
+      "password": "marina123",
+      "city": "Contagem",
+      "state": "MG",
+      "fav_genres": [
+        "Indie",
+        "Rock",
+        "Alternativo"
+      ],
+      "artists_liked": []
+    },
+    {
+      "id": "5",
+      "username": "@pedro_music",
+      "name": "Pedro Henrique",
+      "email": "pedro@mail.com",
+      "password": "pedro123",
+      "city": "Betim",
+      "state": "MG",
+      "fav_genres": [
+        "Rap",
+        "Hip Hop",
+        "Trap"
+      ],
+      "artists_liked": []
+    },
+    {
+      "id": "6",
+      "username": "@ana_clara",
+      "name": "Ana Clara",
+      "email": "ana@mail.com",
+      "password": "ana123",
+      "city": "Belo Horizonte",
+      "state": "MG",
+      "fav_genres": [
+        "Samba",
+        "MPB",
+        "Jazz"
+      ],
+      "artists_liked": []
+    },
+    {
+      "id": "7",
+      "username": "@lucas_dev",
+      "name": "Lucas Martins",
+      "email": "lucas@mail.com",
+      "password": "lucas123",
+      "city": "Sete Lagoas",
+      "state": "MG",
+      "fav_genres": [
+        "Eletronica",
+        "Pop"
+      ],
+      "artists_liked": []
     }
   ],
   "artistas": [
     {
+      "id": "DpA2fjNlfZk",
       "user_id": "2",
       "stage_name": "Artista 1",
       "bio": "Minha história",
@@ -62,13 +126,13 @@
       ],
       "spotify": "https://open.spotify.com/artist/2323",
       "instagram": "https://instagram.com/nome",
-      "likes": 19,
-      "id": "DpA2fjNlfZk"
+      "likes": 0
     },
     {
+      "id": "T9D_YaokMD4",
       "user_id": "Laq2rBh8hR4",
-      "stage_name": "Novo Artista",
-      "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+      "stage_name": "Yves",
+      "bio": "Cantor e compositor independente. Misturo diferentes sonoridades para criar músicas que contam histórias e expressam sentimentos.",
       "photo": "",
       "city": "Contagem",
       "state": "MG",
@@ -77,55 +141,218 @@
         "Blues",
         "Eletronica"
       ],
-      "spotify": "https://open.spotify.com/intl-pt/artist/6AkddQqEu75QRbsCo12zce?si=k0Rs3g0MT6CzmyQHmJ2IrA",
+      "spotify": "https://open.spotify.com/intl-pt/artist/6AkddQqEu75QRbsCo12zce",
       "instagram": "https://www.instagram.com/yvesntual",
-      "likes": 0,
-      "id": "T9D_YaokMD4"
+      "likes": 0
+    },
+    {
+      "id": "ART003",
+      "user_id": "4",
+      "stage_name": "Luna Vale",
+      "bio": "Cantora independente apaixonada por indie pop e rock alternativo. Transformo experiências do cotidiano em música.",
+      "photo": "",
+      "city": "Belo Horizonte",
+      "state": "MG",
+      "genres": [
+        "Indie",
+        "Rock",
+        "Alternativo"
+      ],
+      "spotify": "",
+      "instagram": "https://instagram.com/lunavale",
+      "likes": 1
+    },
+    {
+      "id": "ART004",
+      "user_id": "5",
+      "stage_name": "PH Beats",
+      "bio": "Produtor musical e artista de hip hop. Busco misturar ritmos urbanos e sonoridades brasileiras.",
+      "photo": "",
+      "city": "Betim",
+      "state": "MG",
+      "genres": [
+        "Rap",
+        "Hip Hop",
+        "Trap"
+      ],
+      "spotify": "",
+      "instagram": "https://instagram.com/phbeats",
+      "likes": 1
+    },
+    {
+      "id": "ART005",
+      "user_id": "6",
+      "stage_name": "Clara Luz",
+      "bio": "Cantora e instrumentista. Minha música tem influências da MPB, do samba e do jazz.",
+      "photo": "",
+      "city": "Belo Horizonte",
+      "state": "MG",
+      "genres": [
+        "MPB",
+        "Samba",
+        "Jazz"
+      ],
+      "spotify": "",
+      "instagram": "https://instagram.com/claraluz",
+      "likes": 1
+    },
+    {
+      "id": "ART006",
+      "user_id": "7",
+      "stage_name": "Nox",
+      "bio": "DJ e produtor musical focado em música eletrônica. Gosto de explorar diferentes estilos e criar experiências sonoras.",
+      "photo": "",
+      "city": "Sete Lagoas",
+      "state": "MG",
+      "genres": [
+        "Eletronica",
+        "House",
+        "Techno"
+      ],
+      "spotify": "",
+      "instagram": "https://instagram.com/noxmusic",
+      "likes": 1
     }
   ],
   "eventos": [
     {
       "id": "1",
-      "owner_id": "2",
+      "owner_id": "DpA2fjNlfZk",
       "artist_ids": [
-        "1"
+        "DpA2fjNlfZk"
       ],
-      "name": "Nome do Evento",
-      "description": "Descrição do evento",
+      "name": "Noite Acústica",
+      "description": "Uma noite especial com apresentações acústicas e muita música ao vivo.",
       "cover": "evento1.png",
       "genres": [
-        "rock"
+        "Rock",
+        "MPB"
       ],
       "city": "Belo Horizonte",
       "state": "MG",
       "date": "2027-01-01",
       "time": "18:30",
-      "venue": "Local do evento",
-      "address": "Endereço completo",
+      "venue": "Casa Cultural",
+      "address": "Rua da Bahia, 1200",
       "price": 25,
       "ticket_link": ""
     },
     {
-      "owner_id": "",
+      "id": "FG-pOtFieIA",
+      "owner_id": "T9D_YaokMD4",
       "artist_ids": [
-        "T9D_YaokMD4"
+        "T9D_YaokMD4",
+        "ART005"
       ],
-      "name": "Novo Evento",
-      "description": "Descrição do evento",
+      "name": "Sons da Cidade",
+      "description": "Um encontro de artistas independentes da região metropolitana de Belo Horizonte.",
       "cover": "",
       "genres": [
         "Rock",
-        "Sertanejo"
+        "Sertanejo",
+        "MPB"
       ],
       "city": "Belo Horizonte",
       "state": "MG",
-      "date": "2026-11-27",
-      "time": "14:50",
-      "venue": "Nome do local",
-      "address": "Endereço",
+      "date": "2027-01-15",
+      "time": "19:00",
+      "venue": "Espaço Cultural",
+      "address": "Avenida Afonso Pena, 1000",
       "price": 0,
-      "ticket_link": "",
-      "id": "FG-pOtFieIA"
+      "ticket_link": ""
+    },
+    {
+      "id": "EV003",
+      "owner_id": "ART003",
+      "artist_ids": [
+        "ART003",
+        "DpA2fjNlfZk"
+      ],
+      "name": "Indie Sessions",
+      "description": "Uma noite dedicada à música independente e ao rock alternativo.",
+      "cover": "",
+      "genres": [
+        "Indie",
+        "Rock",
+        "Alternativo"
+      ],
+      "city": "Belo Horizonte",
+      "state": "MG",
+      "date": "2027-02-05",
+      "time": "20:00",
+      "venue": "Galpão 54",
+      "address": "Rua dos Tupis, 54",
+      "price": 35,
+      "ticket_link": ""
+    },
+    {
+      "id": "EV004",
+      "owner_id": "ART004",
+      "artist_ids": [
+        "ART004"
+      ],
+      "name": "Urban Flow",
+      "description": "Festival de música urbana com apresentações de rap, trap e hip hop.",
+      "cover": "",
+      "genres": [
+        "Rap",
+        "Trap",
+        "Hip Hop"
+      ],
+      "city": "Betim",
+      "state": "MG",
+      "date": "2027-02-20",
+      "time": "16:00",
+      "venue": "Arena Betim",
+      "address": "Avenida Edmeia Matos Lazzarotti, 100",
+      "price": 20,
+      "ticket_link": ""
+    },
+    {
+      "id": "EV005",
+      "owner_id": "ART005",
+      "artist_ids": [
+        "ART005",
+        "T9D_YaokMD4"
+      ],
+      "name": "MPB na Praça",
+      "description": "Uma tarde de música brasileira, samba e apresentações acústicas.",
+      "cover": "",
+      "genres": [
+        "MPB",
+        "Samba"
+      ],
+      "city": "Contagem",
+      "state": "MG",
+      "date": "2027-03-10",
+      "time": "15:00",
+      "venue": "Praça da Glória",
+      "address": "Praça da Glória, Contagem",
+      "price": 0,
+      "ticket_link": ""
+    },
+    {
+      "id": "EV006",
+      "owner_id": "ART006",
+      "artist_ids": [
+        "ART006"
+      ],
+      "name": "Electronic Night",
+      "description": "Uma noite de música eletrônica com DJs independentes.",
+      "cover": "",
+      "genres": [
+        "Eletronica",
+        "House",
+        "Techno"
+      ],
+      "city": "Sete Lagoas",
+      "state": "MG",
+      "date": "2027-03-25",
+      "time": "21:00",
+      "venue": "Clube Central",
+      "address": "Rua Doutor Avelar, 200",
+      "price": 30,
+      "ticket_link": ""
     }
   ],
   "publicacoes": [
@@ -141,7 +368,7 @@
     {
       "id": "sIaiJ29XtXQ",
       "artist_id": "T9D_YaokMD4",
-      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+      "text": "A música tem o poder de conectar pessoas e transformar momentos. Muito feliz em compartilhar um pouco do meu trabalho por aqui!",
       "image": [],
       "date": "2026-11-29",
       "time": "13:47",
@@ -154,6 +381,60 @@
       "image": [],
       "date": "2026-11-30",
       "time": "07:56",
+      "likes": 0
+    },
+    {
+      "id": "PUB004",
+      "artist_id": "ART003",
+      "text": "Trabalhando em novas músicas para vocês! Em breve teremos novidades.",
+      "image": [],
+      "date": "2026-11-30",
+      "time": "10:30",
+      "likes": 0
+    },
+    {
+      "id": "PUB005",
+      "artist_id": "ART004",
+      "text": "Beat novo saindo do forno! Qual estilo vocês gostariam de ouvir no próximo lançamento?",
+      "image": [],
+      "date": "2026-11-28",
+      "time": "16:20",
+      "likes": 0
+    },
+    {
+      "id": "PUB006",
+      "artist_id": "ART005",
+      "text": "A música brasileira é uma das minhas maiores inspirações. Preparando um repertório especial de MPB e samba.",
+      "image": [],
+      "date": "2026-11-27",
+      "time": "19:00",
+      "likes": 0
+    },
+    {
+      "id": "PUB007",
+      "artist_id": "ART006",
+      "text": "Novos projetos eletrônicos estão chegando. Ansioso para dividir essas experiências sonoras com vocês!",
+      "image": [],
+      "date": "2026-11-26",
+      "time": "21:15",
+      "likes": 0
+    },
+    {
+      "id": "PUB008",
+      "artist_id": "DpA2fjNlfZk",
+      "text": "Passando para agradecer a todos que acompanham meu trabalho. Em breve teremos novidades!",
+      "image": [],
+      "date": "2026-11-25",
+      "time": "14:00",
+      "likes": 0
+    },
+    {
+      "id": "PUB009",
+      "artist_id": "T9D_YaokMD4",
+      "text": "Um pouco dos bastidores dos ensaios para os próximos eventos. Aguardem!",
+      "image": [],
+      "date": "2026-11-24",
+      "time": "11:30",
       "likes": 0
     }
   ],

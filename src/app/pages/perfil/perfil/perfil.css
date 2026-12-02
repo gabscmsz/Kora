@@ -401,15 +401,25 @@
   min-height: 160px;
   min-width: 240px;
   border-radius: 20px;
+  color: #292127;
 }
 
 .card-artist-liked p {
   margin: 0.35rem 0;
   padding-left: 1rem;
-  color: #292127;
   font-family: 'Bricolage Grotesque', Arial, sans-serif;
   font-size: 1.25rem;
   font-weight: 700;
+}
+
+.card-artist-liked:hover {
+  background-color: #e86c63;
+}
+
+.widget-liked,
+.widget-liked:hover {
+  color: inherit;
+  text-decoration: none;
 }
 
 .profile-side-card .profile-eyebrow {
@@ -486,3 +496,24 @@
   background-color: #f8f5f2;
   color: #a64047;
 }
+
+.widget-liked .profile-liked-genres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0.5rem;
+  margin-left: 1rem;
+}
+
+.widget-liked .profile-liked-genre {
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: #8f343b;
+  color: #eee6e2;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+

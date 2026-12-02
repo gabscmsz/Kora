@@ -6,6 +6,8 @@ import { UsuarioService } from '../../../services/usuario.service';
 import { ArtistaService } from '../../../services/artista';
 import { Header } from '../../../components/header/header';
 import { Sidebar } from '../../../components/sidebar/sidebar';
+import { Artistas } from '../../artistas/artistas/artistas';
+import { Artista } from '../../../models/artista.model';
 
 @Component({
   imports: [CommonModule, RouterLink, Header, Sidebar],
@@ -24,7 +26,9 @@ export class Perfil implements OnInit {
   artistaName?: string;
   artistaFoto?: string;
   artistaGenres?: any[];
+  liked_artists: Artista[] = []
   mensagem = '';
+  nav_liked = true;
 
   ngOnInit(): void {
     const usuarioSalvo = sessionStorage.getItem('usuarioLogado');
@@ -43,10 +47,16 @@ export class Perfil implements OnInit {
     this.usuarioService.getUsuarioById(usuarioLogado.id).subscribe({
       next: usuario => {
         this.usuario = usuario;
-        this.cdr.detectChanges();
+
 
         this.artistaService.getArtistas().subscribe({
           next: artistas => {
+            this.liked_artists = artistas.filter(
+              (artista: Artista) => usuario.artists_liked.includes(String(artista.id))
+            );
+
+            this.cdr.detectChanges();
+
             const artistaEncontrado = artistas.find(
               artista => String(artista.user_id) === String(usuario.id)
             );
@@ -85,5 +95,12 @@ export class Perfil implements OnInit {
       .replace(/\\/g, '/')
       .replace(/^\.\/+public\//, '/')
       .replace(/^public\//, '/');
+  }
+
+  exibirCurtidas(): void {
+    this.nav_liked = true;
+  }
+  exibirEventos(): void {
+    this.nav_liked = false;
   }
 }

@@ -29,6 +29,7 @@ export class ArtistaDetalhe implements OnInit {
   ehDonoDoPerfil: boolean = false;
   jaCurtiu: boolean = false;
   mensagem: string = '';
+  nav_posts = true;
 
   ngOnInit(): void {
     const id = this.route.snapshot.params['id'];
@@ -92,5 +93,12 @@ export class ArtistaDetalhe implements OnInit {
         this.cdr.detectChanges();
       }
     });
+  }
+
+  exibirEventos(): void {
+    this.nav_posts = false
+  }
+  exibirPosts(): void {
+    this.nav_posts = true
   }
 }

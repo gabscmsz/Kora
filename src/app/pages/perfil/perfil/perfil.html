@@ -44,35 +44,45 @@
         <br>
         <ul class="nav nav-tabs">
           <li class="nav-item">
-            <a class="nav-link active" routerLink="" aria-label="Postagens">
-              Artistas Curtidos
-            </a>
+            <button class="nav-link" [class.active]="nav_liked" (click)="exibirCurtidas()">
+              Artistas Curtidos ({{usuario?.artists_liked.length}})
+            </button>
           </li>
           <li class="nav-item">
-            <a class="nav-link" routerLink="" aria-label="Eventos">
+            <button class="nav-link" [class.active]="!nav_liked" (click)="exibirEventos()">
               Eventos salvos
-            </a>
+            </button>
           </li>
         </ul>
         <br>
-        <section>
+        <section>gi
+          @if (nav_liked) {
           <div class="row gap-4">
-
+            @for (artista of liked_artists; track artista.id) {
             <div class="col-md-3">
-              <a [routerLink]="['/artistas/', ]">
+              <a class="widget-liked" [routerLink]="['/artistas/', artista.id ]">
                 <div class="row card-artist-liked">
                   <div class="widget-liked-image col-md-5 ">
-                    <img class="rounded-circle" src="../assets/img/user3-128x128.jpg" alt="">
+                    <img class="rounded-circle" [src]="[]" alt="">
                   </div>
-                  <div class="col-md-6">
-                    <p>Nome</p>
-                    <p>Generos</p>
+                  <div class="col-md-7">
+                    <p>{{artista.stage_name}}</p>
+
+                    <div class="profile-liked-genres">
+                      @for (genre of artista.genres; track genre) {
+                      <span class="profile-liked-genre">{{genre}}</span>
+                      }
+                    </div>
                   </div>
                 </div>
               </a>
             </div>
+            }
 
           </div>
+        }@else {
+          <p>Teste</p>
+        }
         </section>
       </div>
 
