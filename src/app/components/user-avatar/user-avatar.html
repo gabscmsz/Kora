@@ -1,0 +1,14 @@
+<span
+  class="avatar"
+  [class.mobile-sized]="mobileSize !== undefined"
+  [style.width.px]="size"
+  [style.height.px]="size"
+  [style.fontSize.px]="size / 2"
+  [style.--mobile-avatar-size]="mobileSize ? mobileSize + 'px' : null"
+  aria-hidden="true">
+  @if (photoSrc && !imageFailed) {
+    <img [src]="photoSrc" alt="" (error)="imageFailed = true">
+  } @else {
+    {{ initial }}
+  }
+</span>

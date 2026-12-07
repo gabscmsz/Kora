@@ -1,0 +1,25 @@
+<article class="event-card">
+  <div class="event-thumb">
+    <img [src]="evento.imagem" [alt]="evento.titulo">
+    <div class="date-badge">
+      <strong>{{ evento.dia }}</strong>
+      <span>{{ evento.mes }}</span>
+    </div>
+  </div>
+
+  <div class="event-details">
+    <div class="event-main-text">
+      <h4>{{ evento.titulo }}</h4>
+      <span class="event-artist">{{ evento.artistaGenero }}</span>
+      <p class="event-venue">{{ evento.localBairro }}</p>
+      <p class="event-time">{{ evento.dataHorario }}</p>
+    </div>
+
+    <div class="event-bottom-row">
+      <span class="price-pill">{{ evento.precoBadge }}</span>
+      <a [routerLink]="['/eventos', evento.id]" class="view-event-link">
+        Ver evento →
+      </a>
+    </div>
+  </div>
+</article>
