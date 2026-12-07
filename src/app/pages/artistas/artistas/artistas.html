@@ -1,1 +1,166 @@
-<p>artistas works!</p>
+<div class="kora-layout">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a routerLink="/" class="brand">
+        <span class="brand-icon">♡</span>
+        <div class="brand-text">
+          <strong>Kora</strong>
+          <small>A CENA BATE AQUI</small>
+        </div>
+      </a>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          placeholder="Busque artistas, eventos e novos sons"
+          [(ngModel)]="termoBusca"
+          (input)="filtrarArtistas()"
+        />
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <span class="location-badge">LOCAL: BELO HORIZONTE, MG</span>
+      <a routerLink="/login" class="btn btn-outline">Entrar</a>
+      <a routerLink="/cadastro" class="btn btn-primary">Criar conta</a>
+    </div>
+  </header>
+
+  <div class="main-wrapper">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-group">
+        <span class="sidebar-label">EXPLORAR</span>
+        <nav class="sidebar-nav">
+          <a routerLink="/" class="nav-item">
+            <span class="nav-icon">⌂</span> Início
+          </a>
+          <a routerLink="/artistas" class="nav-item active">
+            <span class="nav-icon">♫</span> Artistas
+          </a>
+          <a routerLink="/eventos" class="nav-item">
+            <span class="nav-icon">📅</span> Eventos
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-group cta-sidebar">
+        <span class="sidebar-label">FAÇA PARTE</span>
+        <p class="sidebar-desc">
+          Explore tudo livremente. Crie uma conta para curtir, comentar e divulgar seu som.
+        </p>
+        <a routerLink="/cadastro" class="btn btn-primary full-width">Entrar na comunidade</a>
+      </div>
+
+      <div class="sidebar-footer">
+        <p>Feito de coração aberto.<br />A cena encontra você.</p>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="content">
+      <section class="hero">
+        <span class="eyebrow">DESCOBERTA • ARTISTAS</span>
+        <h1>Sua próxima descoberta é daqui.</h1>
+        <p class="subtitle">
+          Encontre artistas independentes, acompanhe e apoie a cena local.
+        </p>
+
+        <!-- BARRA DE FILTROS -->
+        <div class="filter-bar">
+          <div class="filter-field">
+            <label>CIDADE</label>
+            <select [(ngModel)]="cidadeSelecionada" (change)="filtrarArtistas()">
+              <option *ngFor="let c of cidades" [value]="c">{{ c }}</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label>GÊNERO MUSICAL</label>
+            <select [(ngModel)]="generoSelecionado" (change)="filtrarArtistas()">
+              <option *ngFor="let g of generos" [value]="g">{{ g }}</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-filter" (click)="filtrarArtistas()">
+            Buscar artistas →
+          </button>
+          <button type="button" class="btn btn-outline btn-filter" (click)="limparFiltros()">
+            Limpar filtros
+          </button>
+        </div>
+      </section>
+
+      <!-- LISTAGEM DE ARTISTAS -->
+      <section class="artists-section">
+        <h2 class="section-heading">Em destaque em Belo Horizonte</h2>
+
+        <div class="artists-grid" *ngIf="artistasFiltrados.length > 0; else semResultados">
+          <article class="artist-card" *ngFor="let artista of artistasFiltrados">
+            <div class="card-image-wrapper">
+              <img [src]="artista.imagem" [alt]="artista.nome" />
+              <span class="genre-pill">{{ artista.generoTag }}</span>
+            </div>
+
+            <div class="card-body">
+              <h3>{{ artista.nome }}</h3>
+              <span class="artist-location">{{ artista.cidade }} ({{ artista.estado }})</span>
+              <p class="artist-bio">{{ artista.bio }}</p>
+
+              <a
+                [routerLink]="['/artistas', artista.id]"
+                class="btn full-width"
+                [ngClass]="artista.destaque ? 'btn-primary' : 'btn-outline'"
+              >
+                Conhecer artista →
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <ng-template #semResultados>
+          <p class="empty-state">Nenhum artista encontrado com os filtros selecionados.</p>
+        </ng-template>
+      </section>
+
+      <!-- BANNER CTA ARTISTA -->
+      <section class="artist-cta-banner">
+        <div class="banner-text">
+          <span class="banner-eyebrow">SEU SOM MERECE SER OUVIDO</span>
+          <h2>O próximo nome aqui pode ser o seu.</h2>
+          <p>Crie uma conta e compartilhe o seu trabalho com a comunidade.</p>
+        </div>
+        <a routerLink="/artistas/novo" class="btn btn-dark-red">Quero ser artista →</a>
+      </section>
+
+      <!-- OUTROS RITMOS -->
+      <section class="rhythms-section">
+        <span class="eyebrow">OUTROS RITMOS</span>
+        <div class="rhythms-grid">
+          <button
+            type="button"
+            class="rhythm-card"
+            *ngFor="let ritmo of outrosRitmos"
+            (click)="selecionarRitmo(ritmo.filtro)"
+          >
+            <span>{{ ritmo.titulo }}</span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="main-footer">
+        <span>Kora © 2026</span>
+        <div class="footer-links">
+          <a routerLink="/">Feito para a cena local</a>
+          <a routerLink="/">Sobre</a>
+          <a routerLink="/">Privacidade</a>
+          <a routerLink="/">Termos</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+</div>

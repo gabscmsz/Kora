@@ -1,29 +1,252 @@
-<app-header></app-header>
+<div class="kora-home">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a routerLink="/" class="brand">
+        <span class="brand-heart">♡</span>
+        <div class="brand-info">
+          <strong>Kora</strong>
+          <small>A CENA BATE AQUI</small>
+        </div>
+      </a>
 
-<div class="pagina">
-  <app-sidebar></app-sidebar>
+      <div class="search-pill">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          placeholder="Busque artistas, eventos e novos sons"
+          [(ngModel)]="termoBusca"
+          (input)="aplicarFiltros()"
+        />
+      </div>
+    </div>
 
-  <main class="conteudo">
-    <section class="banner">
-      <div>
-        <span class="etiqueta">● BELO HORIZONTE PULSA ALTO</span>
-        <h1>Sinta a cena.<br>Siga a batida.</h1>
-        <p>Artistas e encontros que fazem a energia bater.</p>
+    <div class="topbar-right">
+      <span class="topbar-location">LOCAL: BELO HORIZONTE, MG</span>
+      <a routerLink="/publicacoes/nova" class="topbar-link">Nova publicação</a>
+      <a routerLink="/perfil" class="user-chip">
+        <img
+          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
+          alt="Avatar do usuário"
+        />
+        <span>Ana</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="nav-block">
+        <span class="nav-title">EXPLORAR</span>
+        <nav class="nav-list">
+          <a routerLink="/" class="nav-link active">
+            <span>⌂</span> Início
+          </a>
+          <a routerLink="/artistas" class="nav-link">
+            <span>♫</span> Artistas
+          </a>
+          <a routerLink="/eventos" class="nav-link">
+            <span>📅</span> Eventos
+          </a>
+        </nav>
       </div>
 
-      <div class="banner-arte">
-        <span class="onda">▮▮▮</span>
-        <span class="coracao">♡</span>
-        <span class="onda">▮▮▮</span>
-        <small>A CENA BATE AQUI</small>
+      <div class="nav-block">
+        <span class="nav-title">MEU RITMO</span>
+        <nav class="nav-list">
+          <a routerLink="/perfil" class="nav-link">
+            <span>👤</span> Meu perfil
+          </a>
+        </nav>
       </div>
-    </section>
 
-    <section class="conteudo-inicial">
-      <h2>Bem-vindo ao Kora!</h2>
-      <p>Estamos preparando sua próxima experiência musical.</p>
-    </section>
+      <div class="city-card">
+        <div class="city-card-top">
+          <span>SUA CIDADE</span>
+          <span>📍</span>
+        </div>
+        <strong>Belo Horizonte (MG)</strong>
+        <p>Tem som bom perto de você.</p>
+      </div>
 
-  </main>
+      <div class="sidebar-bottom">
+        <p>Kora. De coração e batida.<br />A cena local pulsa aqui.</p>
+      </div>
+    </aside>
 
+    <!-- ÁREA PRINCIPAL -->
+    <main class="main-area">
+      <!-- HERO BANNER -->
+      <section class="hero-banner">
+        <div class="hero-left">
+          <span class="hero-badge">• BELO HORIZONTE PULSA ALTO</span>
+          <h1>Sinta a cena.<br />Siga a batida.</h1>
+          <p>Artistas e encontros que fazem a energia bater.</p>
+        </div>
+
+        <div class="hero-widget">
+          <div class="pulse-row">
+            <span class="bars">|||</span>
+            <span class="heart-pulse">♡</span>
+            <span class="bars">|||</span>
+          </div>
+          <small>A CENA BATE AQUI</small>
+        </div>
+      </section>
+
+      <!-- BARRA DE BUSCA / FILTROS -->
+      <section class="filter-strip">
+        <div class="filter-box">
+          <label>EM QUAL CIDADE</label>
+          <select [(ngModel)]="cidadeSelecionada" (change)="aplicarFiltros()">
+            <option *ngFor="let cidade of cidades" [value]="cidade">{{ cidade }}</option>
+          </select>
+        </div>
+
+        <div class="filter-box">
+          <label>QUAL RITMO</label>
+          <select [(ngModel)]="generoSelecionado" (change)="aplicarFiltros()">
+            <option *ngFor="let genero of generos" [value]="genero">{{ genero }}</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn-explorar" (click)="aplicarFiltros()">
+          Explorar →
+        </button>
+      </section>
+
+      <!-- GRID PRINCIPAL (COLUNA ESQUERDA + COLUNA DIREITA) -->
+      <div class="dashboard-grid">
+        <!-- COLUNA ESQUERDA -->
+        <div class="left-column">
+          <!-- PARA VOCÊ / ARTISTAS -->
+          <section class="for-you-section">
+            <div class="section-header-row">
+              <div>
+                <div class="title-with-tag">
+                  <h2>Para você</h2>
+                  <span class="tag-pill">Feito aqui</span>
+                </div>
+                <p class="section-sub">Encontros e sons que têm a ver com você.</p>
+              </div>
+            </div>
+
+            <div class="sub-header-row">
+              <span class="micro-label">ARTISTAS EM DESTAQUE</span>
+              <a routerLink="/artistas" class="see-all-link">Ver todos →</a>
+            </div>
+
+            <div class="artists-two-col">
+              <article class="artist-mini-card" *ngFor="let artista of artistasExibidos">
+                <div class="mini-img-wrap">
+                  <img [src]="artista.imagem" [alt]="artista.nome" />
+                </div>
+                <h3>{{ artista.nome }}</h3>
+                <span class="mini-city">{{ artista.cidadeEstado }}</span>
+                <span class="mini-genre">{{ artista.generoTag }}</span>
+                <a [routerLink]="['/artistas', artista.id]" class="mini-cta">
+                  Conhecer artista →
+                </a>
+              </article>
+            </div>
+          </section>
+
+          <!-- O QUE ROLA NA COMUNIDADE -->
+          <section class="community-section">
+            <h2>O que rola na comunidade</h2>
+
+            <article class="post-card" *ngFor="let pub of publicacoes">
+              <div class="post-top">
+                <div class="post-author">
+                  <img [src]="pub.avatar" [alt]="pub.autor" />
+                  <div>
+                    <strong>{{ pub.autor }}</strong>
+                    <span>{{ pub.autorHandle }} • {{ pub.tempoRelativo }}</span>
+                  </div>
+                </div>
+                <span class="post-badge">DESTAQUE</span>
+              </div>
+
+              <p class="post-text">{{ pub.texto }}</p>
+
+              <div class="post-media">
+                <img [src]="pub.imagem" [alt]="pub.legendaImagem" />
+              </div>
+
+              <p class="post-caption">{{ pub.legendaImagem }}</p>
+
+              <div class="post-actions">
+                <button
+                  type="button"
+                  class="action-btn"
+                  [class.liked]="pub.curtido"
+                  (click)="alternarCurtida(pub)"
+                >
+                  {{ pub.curtido ? '♥' : '♡' }} {{ pub.curtidas }} curtidas
+                </button>
+                <a routerLink="/eventos" class="action-link">
+                  💬 {{ pub.comentarios }} comentários
+                </a>
+              </div>
+            </article>
+          </section>
+        </div>
+
+        <!-- COLUNA DIREITA -->
+        <aside class="right-column">
+          <!-- SEU PRÓXIMO ROLÊ -->
+          <section class="side-card events-card">
+            <span class="micro-label">AGENDA</span>
+            <h3>Seu próximo rolê</h3>
+
+            <ul class="role-list">
+              <li class="role-item" *ngFor="let role of proximosRoles">
+                <div class="date-box">
+                  <strong>{{ role.dia }}</strong>
+                  <span>{{ role.mes }}</span>
+                </div>
+                <div class="role-info">
+                  <strong>{{ role.titulo }}</strong>
+                  <span>{{ role.localCidade }}</span>
+                </div>
+              </li>
+            </ul>
+
+            <a routerLink="/eventos" class="card-footer-link">Ver programação →</a>
+          </section>
+
+          <!-- CTA COMUNIDADE -->
+          <section class="side-card cta-rose-card">
+            <span class="micro-label">FAÇA PARTE</span>
+            <h3>A cena fica melhor com você.</h3>
+            <p>
+              Curta os artistas locais, crie sua conta e compartilhe seus próprios encontros.
+            </p>
+            <a routerLink="/cadastro" class="btn-criar-conta">Criar minha conta →</a>
+          </section>
+
+          <!-- MANIFESTO ESCURO -->
+          <section class="side-card dark-manifesto-card">
+            <span class="micro-label light">NOSSA MISSÃO</span>
+            <h3>Menos algoritmo.<br />Mais encontro.</h3>
+            <p>
+              Aqui quem manda na viagem é a música feita perto de você.
+            </p>
+          </section>
+        </aside>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="home-footer">
+        <span>Kora © 2026</span>
+        <div class="footer-nav">
+          <a routerLink="/">Feito para a cena local</a>
+          <a routerLink="/">Sobre</a>
+          <a routerLink="/">Privacidade</a>
+          <a routerLink="/">Termos</a>
+        </div>
+      </footer>
+    </main>
+  </div>
 </div>

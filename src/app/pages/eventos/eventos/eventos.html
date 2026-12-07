@@ -1,1 +1,201 @@
-<p>eventos works!</p>
+<div class="kora-events-page">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a routerLink="/" class="brand">
+        <span class="brand-heart">♡</span>
+        <div class="brand-text">
+          <strong>Kora</strong>
+          <small>A CENA BATE AQUI</small>
+        </div>
+      </a>
+
+      <div class="search-pill">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          placeholder="Busque artistas, eventos e novos sons"
+          [(ngModel)]="termoBusca"
+          (input)="filtrarEventos()"
+        />
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <span class="location-label">LOCAL: BELO HORIZONTE, MG</span>
+      <a routerLink="/login" class="btn btn-outline">Entrar</a>
+      <a routerLink="/cadastro" class="btn btn-primary">Criar conta</a>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <span class="sidebar-eyebrow">EXPLORAR</span>
+        <nav class="sidebar-nav">
+          <a routerLink="/" class="nav-item">
+            <span>⌂</span> Início
+          </a>
+          <a routerLink="/artistas" class="nav-item">
+            <span>♫</span> Artistas
+          </a>
+          <a routerLink="/eventos" class="nav-item active">
+            <span>📅</span> Eventos
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-section sidebar-cta">
+        <span class="sidebar-eyebrow">FAÇA PARTE</span>
+        <p class="sidebar-copy">
+          Explore tudo livremente. Crie uma conta para curtir, comentar e divulgar seu som.
+        </p>
+        <a routerLink="/cadastro" class="btn btn-primary full-width">Entrar na comunidade</a>
+      </div>
+
+      <div class="sidebar-footer">
+        <p>Feito de coração aberto.<br />A cena encontra você.</p>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="content">
+      <!-- CABEÇALHO -->
+      <section class="page-header">
+        <span class="eyebrow">DESCOBERTA • EVENTOS</span>
+        <h1>Saia do fone. Entre na cena.</h1>
+        <p class="subtitle">
+          Shows, encontros e cenas independentes para viver de perto.
+        </p>
+
+        <!-- BANNER CORAL -->
+        <div class="events-hero-banner">
+          <div class="banner-info">
+            <span class="banner-kicker">AGENDA LOCAL • BELO HORIZONTE</span>
+            <h2>O encontro tem hora marcada.</h2>
+          </div>
+
+          <div class="banner-dates">
+            <strong>21 — 28</strong>
+            <span>MAIO EM CENA</span>
+          </div>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="filters-row">
+          <div class="filter-group">
+            <label for="cidadeSelect">Cidade</label>
+            <div class="select-wrapper">
+              <select
+                id="cidadeSelect"
+                [(ngModel)]="cidadeSelecionada"
+                (change)="filtrarEventos()"
+              >
+                <option *ngFor="let c of cidades" [value]="c">{{ c }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="generoSelect">Gênero musical</label>
+            <div class="select-wrapper">
+              <select
+                id="generoSelect"
+                [(ngModel)]="generoSelecionado"
+                (change)="filtrarEventos()"
+              >
+                <option *ngFor="let g of generos" [value]="g">{{ g }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="quandoSelect">Quando</label>
+            <div class="select-wrapper">
+              <select
+                id="quandoSelect"
+                [(ngModel)]="quandoSelecionado"
+                (change)="filtrarEventos()"
+              >
+                <option *ngFor="let p of periodos" [value]="p">{{ p }}</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ÁREA DE RESULTADOS + CARD LATERAL -->
+      <div class="events-body-grid">
+        <!-- LISTA DE EVENTOS -->
+        <section class="events-list-column">
+          <h3 class="results-counter">
+            {{ eventosFiltrados.length }}
+            {{ eventosFiltrados.length === 1 ? 'encontro para colocar na agenda' : 'encontros para colocar na agenda' }}
+          </h3>
+
+          <div class="events-stack" *ngIf="eventosFiltrados.length > 0; else vazio">
+            <article class="event-card" *ngFor="let evento of eventosFiltrados">
+              <div class="event-thumb">
+                <img [src]="evento.imagem" [alt]="evento.titulo" />
+                <div class="date-badge">
+                  <strong>{{ evento.dia }}</strong>
+                  <span>{{ evento.mes }}</span>
+                </div>
+              </div>
+
+              <div class="event-details">
+                <div class="event-main-text">
+                  <h4>{{ evento.titulo }}</h4>
+                  <span class="event-artist">{{ evento.artistaGenero }}</span>
+                  <p class="event-venue">{{ evento.localBairro }}</p>
+                  <p class="event-time">{{ evento.dataHorario }}</p>
+                </div>
+
+                <div class="event-bottom-row">
+                  <span class="price-pill">{{ evento.precoBadge }}</span>
+                  <a [routerLink]="['/eventos', evento.id]" class="view-event-link">
+                    Ver evento →
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <ng-template #vazio>
+            <p class="empty-msg">Nenhum encontro encontrado para os filtros selecionados.</p>
+          </ng-template>
+
+          <p class="login-hint">
+            Você já pode salvar eventos na agenda sem fazer login.
+          </p>
+        </section>
+
+        <!-- COLUNA DIREITA: CARD ESCURO -->
+        <aside class="events-promo-column">
+          <div class="dark-promo-card">
+            <span class="promo-kicker">PONHA SEU EVENTO NO AR</span>
+            <h3>Palco pequeno.<br />Conexão gigante.</h3>
+            <p>
+              É artista ou faz parte da produção? Entre para divulgar seu próximo encontro e movimentar a cena da sua região.
+            </p>
+            <a routerLink="/eventos/novo" class="btn btn-primary full-width">
+              Entrar para criar evento
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="page-footer">
+        <span>Kora © 2026</span>
+        <div class="footer-links">
+          <a routerLink="/">Feito para a cena local</a>
+          <a routerLink="/">Sobre</a>
+          <a routerLink="/">Privacidade</a>
+          <a routerLink="/">Termos</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+</div>
