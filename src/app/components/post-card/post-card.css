@@ -1,0 +1,132 @@
+:host {
+  display: block;
+}
+
+.post-card {
+  overflow: hidden;
+  margin-bottom: 1rem;
+  border: 1px solid #e7ddd9;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(41, 33, 39, 0.06);
+  color: #292127;
+}
+
+.post-card-header,
+.post-card-body {
+  padding: 0.875rem 1rem;
+}
+
+.post-card-header {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #f0e9e5;
+}
+
+.post-author {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.post-author-info {
+  min-width: 0;
+}
+
+.post-author-info strong,
+.post-author-info span {
+  display: block;
+}
+
+.post-author-info strong {
+  color: #292127;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.post-author-info span {
+  color: #81757a;
+  font-size: 0.8rem;
+}
+
+.post-highlight {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f3d9d2;
+  color: #8f343b;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.post-text {
+  margin: 0 0 1rem;
+  color: #44363f;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.post-image {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  margin: 0 0 0.75rem;
+  border-radius: 14px;
+  background: #f8f5f2;
+  object-fit: cover;
+}
+
+.post-caption {
+  margin: 0 0 0.75rem;
+  color: #81757a;
+  font-size: 0.8rem;
+}
+
+.post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #f0e9e5;
+  padding-top: 12px;
+}
+
+.post-like,
+.post-comments {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #67595f;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.post-like:hover:not(:disabled),
+.post-like.liked,
+.post-comments:hover {
+  background: #f9e6e2;
+  color: #a64047;
+}
+
+.post-like:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+@media (max-width: 575.98px) {
+  .post-card-header,
+  .post-card-body {
+    padding: 0.75rem;
+  }
+}
