@@ -41,6 +41,7 @@ export class ArtistaFormulario implements OnInit {
 
   confirmarSenha: string = '';
   mensagem: string = '';
+  fotoNome: string = '';
 
   ngOnInit(): void {
     const usuarioSalvo = sessionStorage.getItem('usuarioLogado');
@@ -194,8 +195,42 @@ alterarArtista(): void {
     });
   }
 
-  carregarFoto(event: any): void {
-    const foto = event.target.files[0];
-    this.artista.photo = './/public/img/' + foto.name;
+  carregarFoto(event: Event): void {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement)) {
+      return;
+    }
+
+    const foto = input.files?.[0];
+    if (!foto) {
+      return;
+    }
+
+    if (!foto.type.startsWith('image/')) {
+      this.mensagem = 'Selecione um arquivo de imagem.';
+      input.value = '';
+      return;
+    }
+
+    if (foto.size > 5 * 1024 * 1024) {
+      this.mensagem = 'A imagem deve ter no máximo 5 MB.';
+      input.value = '';
+      return;
+    }
+
+    this.mensagem = '';
+    const leitor = new FileReader();
+    leitor.onload = () => {
+      if (typeof leitor.result === 'string') {
+        this.artista.photo = leitor.result;
+        this.fotoNome = foto.name;
+        this.cdr.detectChanges();
+      }
+    };
+    leitor.onerror = () => {
+      this.mensagem = 'Não foi possível ler a imagem selecionada.';
+      this.cdr.detectChanges();
+    };
+    leitor.readAsDataURL(foto);
   }
 }

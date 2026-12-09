@@ -1,123 +1,67 @@
 {
   "usuarios": [
     {
-      "id": "1",
-      "username": "@fan_user",
-      "name": "Usuário Fan Teste",
-      "email": "userfan@mail.com",
-      "password": "user-fan",
+      "id": "user-1",
+      "username": "@bia_som",
+      "name": "Beatriz Lima",
+      "email": "bia@example.com",
+      "password": "123456",
       "city": "Belo Horizonte",
       "state": "MG",
       "fav_genres": [
-        "Pop",
-        "Sertanejo"
-      ],
-      "artists_liked": [],
-      "events_saved": []
-    },
-    {
-      "id": "2",
-      "username": "@artist_user",
-      "name": "Usuário Artista Teste",
-      "email": "userartist@mail.com",
-      "password": "user-artist",
-      "city": "Belo Horizonte",
-      "state": "MG",
-      "fav_genres": [
-        "Rock",
-        "MPB"
-      ],
-      "artists_liked": [],
-      "events_saved": []
-    },
-    {
-      "username": "new_user",
-      "name": "Novo Usuario",
-      "email": "newuser@gmail.com",
-      "password": "new_user",
-      "city": "Contagem",
-      "state": "MG",
-      "fav_genres": [
-        "Sertanejo",
-        "Pop",
-        "MPB"
+        "MPB",
+        "Indie",
+        "Samba"
       ],
       "artists_liked": [
-        "DpA2fjNlfZk",
-        "ART003",
-        "ART004",
-        "ART005",
-        "ART006"
+        "artist-1"
       ],
       "events_saved": [
-        "FG-pOtFieIA",
-        "EV003",
-        "EV004",
-        "EV005",
-        "EV006"
-      ],
-      "id": "Laq2rBh8hR4",
-      "estado": "MG"
+        "event-1"
+      ]
     },
     {
-      "id": "4",
-      "username": "@marina_s",
-      "name": "Marina Souza",
-      "email": "marina@mail.com",
-      "password": "marina123",
+      "id": "user-2",
+      "username": "@caio_beat",
+      "name": "Caio Mendes",
+      "email": "caio@example.com",
+      "password": "123456",
       "city": "Contagem",
-      "state": "MG",
-      "fav_genres": [
-        "Indie",
-        "Rock",
-        "Alternativo"
-      ],
-      "artists_liked": [],
-      "events_saved": []
-    },
-    {
-      "id": "5",
-      "username": "@pedro_music",
-      "name": "Pedro Henrique",
-      "email": "pedro@mail.com",
-      "password": "pedro123",
-      "city": "Betim",
       "state": "MG",
       "fav_genres": [
         "Rap",
         "Hip Hop",
-        "Trap"
+        "Eletronica"
       ],
       "artists_liked": [],
       "events_saved": []
     },
     {
-      "id": "6",
-      "username": "@ana_clara",
-      "name": "Ana Clara",
-      "email": "ana@mail.com",
-      "password": "ana123",
+      "id": "user-3",
+      "username": "@luna_vale",
+      "name": "Luna Vale",
+      "email": "luna@example.com",
+      "password": "123456",
       "city": "Belo Horizonte",
       "state": "MG",
       "fav_genres": [
-        "Samba",
-        "MPB",
-        "Jazz"
+        "Indie",
+        "Rock"
       ],
       "artists_liked": [],
       "events_saved": []
     },
     {
-      "id": "7",
-      "username": "@lucas_dev",
-      "name": "Lucas Martins",
-      "email": "lucas@mail.com",
-      "password": "lucas123",
-      "city": "Sete Lagoas",
+      "id": "user-4",
+      "username": "@nox_music",
+      "name": "Nicolas Rocha",
+      "email": "nox@example.com",
+      "password": "123456",
+      "city": "Ouro Preto",
       "state": "MG",
       "fav_genres": [
         "Eletronica",
-        "Pop"
+        "House"
       ],
       "artists_liked": [],
       "events_saved": []
@@ -125,97 +69,29 @@
   ],
   "artistas": [
     {
-      "id": "DpA2fjNlfZk",
-      "user_id": "2",
-      "stage_name": "Artista 1",
-      "bio": "Minha história",
-      "photo": "",
-      "city": "Rio de Janeiro",
-      "state": "RJ",
-      "genres": [
-        "MPB",
-        "Rock",
-        "Pop"
-      ],
-      "spotify": "https://open.spotify.com/artist/2323",
-      "instagram": "https://instagram.com/nome",
-      "likes": 0
-    },
-    {
-      "id": "T9D_YaokMD4",
-      "user_id": "Laq2rBh8hR4",
-      "stage_name": "Yves",
-      "bio": "Cantor e compositor independente. Misturo diferentes sonoridades para criar músicas que contam histórias e expressam sentimentos.",
-      "photo": "",
-      "city": "Contagem",
-      "state": "MG",
-      "genres": [
-        "Samba",
-        "Blues",
-        "Eletronica"
-      ],
-      "spotify": "https://open.spotify.com/intl-pt/artist/6AkddQqEu75QRbsCo12zce",
-      "instagram": "https://www.instagram.com/yvesntual",
-      "likes": 0
-    },
-    {
-      "id": "ART003",
-      "user_id": "4",
+      "id": "artist-1",
+      "user_id": "user-3",
       "stage_name": "Luna Vale",
-      "bio": "Cantora independente apaixonada por indie pop e rock alternativo. Transformo experiências do cotidiano em música.",
+      "bio": "Cantora e compositora independente. Transformo histórias do cotidiano em canções de indie pop e rock.",
       "photo": "",
       "city": "Belo Horizonte",
       "state": "MG",
       "genres": [
         "Indie",
         "Rock",
-        "Alternativo"
+        "Pop"
       ],
       "spotify": "",
-      "instagram": "https://instagram.com/lunavale",
+      "instagram": "",
       "likes": 1
     },
     {
-      "id": "ART004",
-      "user_id": "5",
-      "stage_name": "PH Beats",
-      "bio": "Produtor musical e artista de hip hop. Busco misturar ritmos urbanos e sonoridades brasileiras.",
-      "photo": "",
-      "city": "Betim",
-      "state": "MG",
-      "genres": [
-        "Rap",
-        "Hip Hop",
-        "Trap"
-      ],
-      "spotify": "",
-      "instagram": "https://instagram.com/phbeats",
-      "likes": 1
-    },
-    {
-      "id": "ART005",
-      "user_id": "6",
-      "stage_name": "Clara Luz",
-      "bio": "Cantora e instrumentista. Minha música tem influências da MPB, do samba e do jazz.",
-      "photo": "",
-      "city": "Belo Horizonte",
-      "state": "MG",
-      "genres": [
-        "MPB",
-        "Samba",
-        "Jazz"
-      ],
-      "spotify": "",
-      "instagram": "https://instagram.com/claraluz",
-      "likes": 1
-    },
-    {
-      "id": "ART006",
-      "user_id": "7",
+      "id": "artist-2",
+      "user_id": "user-4",
       "stage_name": "Nox",
-      "bio": "DJ e produtor musical focado em música eletrônica. Gosto de explorar diferentes estilos e criar experiências sonoras.",
+      "bio": "DJ e produtor musical explorando novas sonoridades eletrônicas.",
       "photo": "",
-      "city": "Sete Lagoas",
+      "city": "Ouro Preto",
       "state": "MG",
       "genres": [
         "Eletronica",
@@ -223,284 +99,130 @@
         "Techno"
       ],
       "spotify": "",
-      "instagram": "https://instagram.com/noxmusic",
-      "likes": 1
-    }
-  ],
-  "eventos": [
+      "instagram": "",
+      "likes": 0
+    },
     {
-      "id": "1",
-      "owner_id": "DpA2fjNlfZk",
-      "artist_ids": [
-        "DpA2fjNlfZk"
-      ],
-      "name": "Noite Acústica",
-      "description": "Uma noite especial com apresentações acústicas e muita música ao vivo.",
-      "cover": "evento1.png",
+      "user_id": "user-1",
+      "stage_name": "Bia Som",
+      "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+      "photo": "",
+      "city": "Ouro Preto",
+      "state": "MG",
       "genres": [
         "Rock",
         "MPB"
       ],
+      "spotify": "",
+      "instagram": "",
+      "likes": 0,
+      "id": "ONFkJN4rM5Y"
+    }
+  ],
+  "eventos": [
+    {
+      "id": "event-1",
+      "owner_id": "artist-1",
+      "artist_ids": [
+        "artist-1",
+        "artist-2"
+      ],
+      "name": "Som de Casa",
+      "description": "Uma noite intimista com música independente e artistas da cena mineira.",
+      "cover": "",
+      "genres": [
+        "Indie",
+        "Rock",
+        "Eletronica"
+      ],
       "city": "Belo Horizonte",
       "state": "MG",
-      "date": "2027-01-01",
-      "time": "18:30",
-      "venue": "Casa Cultural",
+      "date": "2027-01-23",
+      "time": "19:00",
+      "venue": "Casa de Cultura",
       "address": "Rua da Bahia, 1200",
       "price": 25,
       "ticket_link": ""
     },
     {
-      "id": "FG-pOtFieIA",
-      "owner_id": "T9D_YaokMD4",
+      "id": "event-2",
+      "owner_id": "artist-2",
       "artist_ids": [
-        "T9D_YaokMD4",
-        "ART005"
+        "artist-2"
       ],
-      "name": "Sons da Cidade",
-      "description": "Um encontro de artistas independentes da região metropolitana de Belo Horizonte.",
-      "cover": "",
-      "genres": [
-        "Rock",
-        "Sertanejo",
-        "MPB"
-      ],
-      "city": "Belo Horizonte",
-      "state": "MG",
-      "date": "2027-01-15",
-      "time": "19:00",
-      "venue": "Espaço Cultural",
-      "address": "Avenida Afonso Pena, 1000",
-      "price": 0,
-      "ticket_link": ""
-    },
-    {
-      "id": "EV003",
-      "owner_id": "ART003",
-      "artist_ids": [
-        "ART003",
-        "DpA2fjNlfZk"
-      ],
-      "name": "Indie Sessions",
-      "description": "Uma noite dedicada à música independente e ao rock alternativo.",
-      "cover": "",
-      "genres": [
-        "Indie",
-        "Rock",
-        "Alternativo"
-      ],
-      "city": "Belo Horizonte",
-      "state": "MG",
-      "date": "2027-02-05",
-      "time": "20:00",
-      "venue": "Galpão 54",
-      "address": "Rua dos Tupis, 54",
-      "price": 35,
-      "ticket_link": ""
-    },
-    {
-      "id": "EV004",
-      "owner_id": "ART004",
-      "artist_ids": [
-        "ART004"
-      ],
-      "name": "Urban Flow",
-      "description": "Festival de música urbana com apresentações de rap, trap e hip hop.",
-      "cover": "",
-      "genres": [
-        "Rap",
-        "Trap",
-        "Hip Hop"
-      ],
-      "city": "Betim",
-      "state": "MG",
-      "date": "2027-02-20",
-      "time": "16:00",
-      "venue": "Arena Betim",
-      "address": "Avenida Edmeia Matos Lazzarotti, 100",
-      "price": 20,
-      "ticket_link": ""
-    },
-    {
-      "id": "EV005",
-      "owner_id": "ART005",
-      "artist_ids": [
-        "ART005",
-        "T9D_YaokMD4"
-      ],
-      "name": "MPB na Praça",
-      "description": "Uma tarde de música brasileira, samba e apresentações acústicas.",
-      "cover": "",
-      "genres": [
-        "MPB",
-        "Samba"
-      ],
-      "city": "Contagem",
-      "state": "MG",
-      "date": "2027-03-10",
-      "time": "15:00",
-      "venue": "Praça da Glória",
-      "address": "Praça da Glória, Contagem",
-      "price": 0,
-      "ticket_link": ""
-    },
-    {
-      "id": "EV006",
-      "owner_id": "ART006",
-      "artist_ids": [
-        "ART006"
-      ],
-      "name": "Electronic Night",
-      "description": "Uma noite de música eletrônica com DJs independentes.",
+      "name": "Noite em Frequência",
+      "description": "Pista aberta para uma noite de música eletrônica e novos encontros.",
       "cover": "",
       "genres": [
         "Eletronica",
         "House",
         "Techno"
       ],
-      "city": "Sete Lagoas",
+      "city": "Ouro Preto",
       "state": "MG",
-      "date": "2027-03-25",
+      "date": "2027-02-13",
       "time": "21:00",
-      "venue": "Clube Central",
-      "address": "Rua Doutor Avelar, 200",
+      "venue": "Galpão 12",
+      "address": "Rua dos Inconfidentes, 120",
       "price": 30,
       "ticket_link": ""
     },
     {
-      "owner_id": "DpA2fjNlfZk",
+      "id": "event-3",
+      "owner_id": "artist-1",
       "artist_ids": [
-        "ART003",
-        "T9D_YaokMD4"
+        "artist-1"
       ],
-      "name": "Novo Evento Legal",
-      "description": "Evento",
+      "name": "Canções na Praça",
+      "description": "Show acústico ao ar livre com repertório autoral.",
       "cover": "",
       "genres": [
-        "Eletronica",
-        "Funk",
-        "Rock"
-      ],
-      "city": "ouro preto",
-      "state": "MG",
-      "date": "2026-12-26",
-      "time": "18:40",
-      "venue": "sad",
-      "address": "asd",
-      "price": 0,
-      "ticket_link": "",
-      "id": "x_HrtqoJi2A"
-    },
-    {
-      "owner_id": "T9D_YaokMD4",
-      "artist_ids": [
-        "T9D_YaokMD4",
-        "ART003",
-        "ART004"
-      ],
-      "name": "Novo Evento de Teste",
-      "description": "Um novo evento criado para teste",
-      "cover": "",
-      "genres": [
-        "Rock",
-        "Pop",
-        "Eletronica"
+        "MPB",
+        "Indie"
       ],
       "city": "Contagem",
       "state": "MG",
-      "date": "2026-12-25",
-      "time": "12:00",
-      "venue": "Praça da Jabuticaba",
-      "address": "Av. ......",
+      "date": "2027-03-06",
+      "time": "16:00",
+      "venue": "Praça da Glória",
+      "address": "Praça da Glória, Contagem",
       "price": 0,
-      "ticket_link": "",
-      "id": "qkvslZW-9TY"
+      "ticket_link": ""
     }
   ],
   "publicacoes": [
     {
-      "id": "SRjWv-69tVE",
-      "artist_id": "DpA2fjNlfZk",
-      "text": "Texto da publicação. !!! >> :DD",
+      "id": "post-1",
+      "artist_id": "artist-1",
+      "text": "Ensaiando músicas novas para os próximos shows. Mal posso esperar para dividir tudo com vocês!",
       "image": [],
-      "date": "2026-11-27",
-      "time": "17:35",
-      "likes": 0
+      "date": "2026-12-05",
+      "time": "18:30",
+      "likes": 1,
+      "liked_by": [
+        "user-1"
+      ]
     },
     {
-      "id": "sIaiJ29XtXQ",
-      "artist_id": "T9D_YaokMD4",
-      "text": "A música tem o poder de conectar pessoas e transformar momentos. Muito feliz em compartilhar um pouco do meu trabalho por aqui!",
+      "id": "post-2",
+      "artist_id": "artist-2",
+      "text": "Novas frequências chegando. Qual música não pode faltar na próxima noite?",
       "image": [],
-      "date": "2026-11-29",
-      "time": "13:47",
+      "date": "2026-12-04",
+      "time": "20:15",
       "likes": 0,
       "liked_by": []
     },
     {
-      "id": "N8H46AJtPhA",
-      "artist_id": "T9D_YaokMD4",
-      "text": "Nova publicação",
+      "id": "post-3",
+      "artist_id": "artist-1",
+      "text": "Obrigada por todo carinho! Nos vemos em breve na Canções na Praça.",
       "image": [],
-      "date": "2026-11-30",
-      "time": "07:56",
-      "likes": 0,
-      "liked_by": []
-    },
-    {
-      "id": "PUB004",
-      "artist_id": "ART003",
-      "text": "Trabalhando em novas músicas para vocês! Em breve teremos novidades.",
-      "image": [],
-      "date": "2026-11-30",
-      "time": "10:30",
-      "likes": 0
-    },
-    {
-      "id": "PUB005",
-      "artist_id": "ART004",
-      "text": "Beat novo saindo do forno! Qual estilo vocês gostariam de ouvir no próximo lançamento?",
-      "image": [],
-      "date": "2026-11-28",
-      "time": "16:20",
-      "likes": 0
-    },
-    {
-      "id": "PUB006",
-      "artist_id": "ART005",
-      "text": "A música brasileira é uma das minhas maiores inspirações. Preparando um repertório especial de MPB e samba.",
-      "image": [],
-      "date": "2026-11-27",
-      "time": "19:00",
-      "likes": 0
-    },
-    {
-      "id": "PUB007",
-      "artist_id": "ART006",
-      "text": "Novos projetos eletrônicos estão chegando. Ansioso para dividir essas experiências sonoras com vocês!",
-      "image": [],
-      "date": "2026-11-26",
-      "time": "21:15",
-      "likes": 0
-    },
-    {
-      "id": "PUB008",
-      "artist_id": "DpA2fjNlfZk",
-      "text": "Passando para agradecer a todos que acompanham meu trabalho. Em breve teremos novidades!",
-      "image": [],
-      "date": "2026-11-25",
+      "date": "2026-12-02",
       "time": "14:00",
-      "likes": 0
-    },
-    {
-      "id": "PUB009",
-      "artist_id": "T9D_YaokMD4",
-      "text": "Um pouco dos bastidores dos ensaios para os próximos eventos. Aguardem!",
-      "image": [],
-      "date": "2026-11-24",
-      "time": "11:30",
       "likes": 0,
       "liked_by": []
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

@@ -39,11 +39,15 @@
             <div class="row g-3">
 
               <div class="col-md-6">
-                <label for="photo" class="form-label">Foto</label>
+                <label for="photo" class="form-label">Foto (opcional)</label>
                 <input id="photo" class="form-control" type="file" name="photo" (change)="carregarFoto($event)"
-                  accept="image/*" [required]="!artista.id">
-                @if (artista.photo) {
-                <div class="form-text">Arquivo selecionado: {{ artista.photo }}</div>
+                  accept="image/*">
+                @if (fotoNome) {
+                <div class="form-text">Arquivo selecionado: {{ fotoNome }}</div>
+                } @else if (artista.photo) {
+                <div class="form-text">Foto atual cadastrada. Selecione outra para substituí-la.</div>
+                } @else {
+                <div class="form-text">Você pode adicionar ou alterar a foto quando quiser.</div>
                 }
               </div>
 
@@ -101,7 +105,7 @@
 
               <div class="col-12 artist-form-actions">
                 <button class="btn artist-primary-btn" type="submit"
-                  [disabled]="!artistaForm.valid || (!artista.id && !artista.photo)">
+                  [disabled]="!artistaForm.valid">
                   {{ artista.id ? 'Confirmar' : 'Cadastrar' }}
                 </button>
                 <button class="btn artist-cancel-btn" type="button" routerLink="/perfil">
