@@ -5,10 +5,10 @@
 
     <main class="conteudo">
         @if (mensagem) {
-        <section class="profile-card" role="alert">
+        <div class="alert alert-danger" role="alert">
             <p>{{ mensagem }}</p>
             <a routerLink="/artistas">Voltar para artistas</a>
-        </section>
+        </div>
         }
 
         @if (artista) {
@@ -18,7 +18,8 @@
                     <div class="card widget-artist mb-0">
                         <div class="widget-artist-header text-bg-primary">
                             <div class="widget-artist-image">
-                                <img class="rounded-circle" src="fotoArtista.png" alt="artista.stage_name">
+                                <app-user-avatar [name]="artista.stage_name" [photo]="artista.photo"
+                                    [size]="112" [mobileSize]="80"></app-user-avatar>
                             </div>
                             <div class="widget-artist-details">
                                 <h1 class="widget-artist-username">{{ artista.stage_name }}</h1>
@@ -128,23 +129,27 @@
 
                 @if (nav_posts){
                 @for (post of artistaPosts; track post.id) {
-                <div class="profile-card artist-posts-list card mb-0 artist-post-card">
-                    <div class="card-header artist-post-header">
-                        <div class="artist-post-author">
-                            <img class="rounded-circle artist-post-avatar" src="../assets/img/user1-128x128.jpg"
-                                alt="img">
-                            <span class="username">{{ artista.stage_name }}</span>
-                        </div>
-                        <span class="artist-post-date">{{ post.date }} às {{ post.time }}</span>
-                    </div>
-                    <div class="card-body artist-post-body">
-                        <p>{{post.text}}</p>
-                        <img class="img-fluid rounded mb-3" src="../assets/img/photo1.png" alt="">
-                    </div>
-                </div>
+                  <app-post-card
+                    [authorName]="artista.stage_name"
+                    [authorSubtitle]="(artistaHandle ? artistaHandle + ' • ' : '') + post.date + ' às ' + post.time"
+                    [avatar]="artista.photo"
+                    [text]="post.text"
+                    [image]="post.image[0]"
+                    [imageAlt]="'Imagem da publicação de ' + artista.stage_name"
+                    [likes]="post.likes"
+                    [liked]="usuarioCurtiu(post)"
+                    [likeDisabled]="curtidaBloqueada(post)"
+                    (like)="alternarCurtida(post)">
+                  </app-post-card>
                 }
-                }@else {
-                    <p>Teste</p>
+                } @else {
+                <div class="artist-events-list">
+                    @for (evento of eventosArtista; track evento.id) {
+                    <app-event-card [evento]="evento"></app-event-card>
+                    } @empty {
+                    <p class="artist-events-empty">Este artista ainda não tem eventos cadastrados.</p>
+                    }
+                </div>
                 }
             </div>
 

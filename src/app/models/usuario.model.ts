@@ -8,4 +8,5 @@ export interface Usuario {
   state: string;
   fav_genres: string[];
   artists_liked: string[];
+  events_saved: string[];
 }

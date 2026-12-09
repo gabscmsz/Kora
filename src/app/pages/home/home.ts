@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { Header } from '../../components/header/header';
+import { Sidebar } from '../../components/sidebar/sidebar';
+import { PostCard } from '../../components/post-card/post-card';
 
 export interface ArtistaHome {
   id: number;
@@ -37,7 +39,7 @@ export interface PublicacaoComunidade {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, Header, Sidebar, PostCard],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
@@ -127,6 +129,11 @@ export class Home implements OnInit {
   ];
 
   ngOnInit(): void {
+    this.aplicarFiltros();
+  }
+
+  atualizarBusca(termo: string): void {
+    this.termoBusca = termo;
     this.aplicarFiltros();
   }
 

@@ -1,6 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Header } from '../../../components/header/header';
+import { Sidebar } from '../../../components/sidebar/sidebar';
 
 export interface DetalheEvento {
   id: number;
@@ -19,7 +20,7 @@ export interface DetalheEvento {
 @Component({
   selector: 'app-evento-detalhe',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink, Header, Sidebar],
   templateUrl: './evento-detalhe.html',
   styleUrl: './evento-detalhe.css',
 })

@@ -3,6 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { Footer } from './components/footer/footer';
 
 @Component({
+  standalone: true,
   imports: [RouterOutlet, Footer],
   selector: 'app-root',
   styleUrl: './app.css',

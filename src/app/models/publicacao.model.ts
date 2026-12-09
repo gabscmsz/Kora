@@ -6,4 +6,5 @@ export interface Publicacao {
   date: string;
   time: string;
   likes: number;
+  liked_by?: string[];
 }

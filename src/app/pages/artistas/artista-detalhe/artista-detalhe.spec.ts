@@ -2,9 +2,13 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { Artista } from '../../../models/artista.model';
+import { Evento } from '../../../models/evento.model';
 import { Usuario } from '../../../models/usuario.model';
 import { ArtistaService } from '../../../services/artista';
+import { EventoService } from '../../../services/evento';
 import { UsuarioService } from '../../../services/usuario.service';
+import { PublicacaoService } from '../../../services/publicacao';
+import { Publicacao } from '../../../models/publicacao.model';
 import { ArtistaDetalhe } from './artista-detalhe';
 
 describe('ArtistaDetalhe', () => {
@@ -12,6 +16,7 @@ describe('ArtistaDetalhe', () => {
   let fixture: ComponentFixture<ArtistaDetalhe>;
   let artistaService: jasmine.SpyObj<ArtistaService>;
   let usuarioService: jasmine.SpyObj<UsuarioService>;
+  let publicacaoService: jasmine.SpyObj<PublicacaoService>;
 
   const artista: Artista = {
     id: 'artist-1',
@@ -35,17 +40,52 @@ describe('ArtistaDetalhe', () => {
     city: '',
     state: '',
     fav_genres: [],
-    artists_liked: []
+    artists_liked: [],
+    events_saved: []
+  };
+  const criarEvento = (id: string, owner_id: string, artist_ids: string[]): Evento => ({
+    id,
+    owner_id,
+    artist_ids,
+    name: id,
+    description: '',
+    cover: '',
+    genres: ['Rock'],
+    city: 'Belo Horizonte',
+    state: 'MG',
+    date: '2027-01-01',
+    time: '18:30',
+    venue: 'Casa Cultural',
+    address: '',
+    price: 0,
+    ticket_link: ''
+  });
+  const publicacao: Publicacao = {
+    id: 'post-1',
+    artist_id: 'artist-1',
+    text: 'Publicação de teste',
+    image: [],
+    date: '2027-01-01',
+    time: '18:30',
+    likes: 0
   };
 
   beforeEach(async () => {
     sessionStorage.removeItem('usuarioLogado');
     artistaService = jasmine.createSpyObj<ArtistaService>('ArtistaService', [
       'getArtistaById',
+      'getArtistas',
       'alterarArtista'
     ]);
     artistaService.getArtistaById.and.returnValue(of(artista));
+    artistaService.getArtistas.and.returnValue(of([artista]));
     artistaService.alterarArtista.and.returnValue(of({ ...artista, likes: 1 }));
+    const eventoService = jasmine.createSpyObj<EventoService>('EventoService', ['getEventos']);
+    eventoService.getEventos.and.returnValue(of([
+      criarEvento('created-by-artist', 'artist-1', []),
+      criarEvento('artist-is-invited', 'user-2', ['artist-1']),
+      criarEvento('unrelated', 'user-3', ['artist-2'])
+    ]));
     usuarioService = jasmine.createSpyObj<UsuarioService>('UsuarioService', [
       'getUsuarioById',
       'alterarUsuario'
@@ -55,13 +95,21 @@ describe('ArtistaDetalhe', () => {
       ...usuario,
       artists_liked: [String(artista.id)]
     }));
+    publicacaoService = jasmine.createSpyObj<PublicacaoService>('PublicacaoService', [
+      'getPublicacoes',
+      'alterarPublicacao'
+    ]);
+    publicacaoService.getPublicacoes.and.returnValue(of([publicacao]));
+    publicacaoService.alterarPublicacao.and.callFake(updated => of(updated));
 
     await TestBed.configureTestingModule({
       imports: [ArtistaDetalhe],
       providers: [
         provideRouter([]),
         { provide: ArtistaService, useValue: artistaService },
+        { provide: EventoService, useValue: eventoService },
         { provide: UsuarioService, useValue: usuarioService },
+        { provide: PublicacaoService, useValue: publicacaoService },
         {
           provide: ActivatedRoute,
           useValue: {
@@ -99,6 +147,13 @@ describe('ArtistaDetalhe', () => {
     expect(component.ehDonoDoPerfil).toBeFalse();
   });
 
+  it('shows events created by the artist and events where they are invited', () => {
+    expect(component.eventosArtista.map(evento => evento.id)).toEqual([
+      'created-by-artist',
+      'artist-is-invited'
+    ]);
+  });
+
   it('persists a like and updates the displayed count', () => {
     sessionStorage.setItem('usuarioLogado', JSON.stringify(usuario));
     component.curtir();
@@ -113,5 +168,32 @@ describe('ArtistaDetalhe', () => {
     });
     expect(component.artista?.likes).toBe(1);
     expect(component.jaCurtiu).toBeTrue();
+  });
+
+  it('persists a post like for the logged-in user', () => {
+    sessionStorage.setItem('usuarioLogado', JSON.stringify(usuario));
+    const post = component.artistaPosts[0];
+
+    component.alternarCurtida(post);
+
+    expect(publicacaoService.alterarPublicacao).toHaveBeenCalledWith({
+      ...publicacao,
+      liked_by: [String(usuario.id)],
+      likes: 1
+    });
+    expect(component.usuarioCurtiu(post)).toBeTrue();
+    expect(post.likes).toBe(1);
+  });
+
+  it('removes the logged-in user like when toggled again', () => {
+    sessionStorage.setItem('usuarioLogado', JSON.stringify(usuario));
+    const post = component.artistaPosts[0];
+
+    component.alternarCurtida(post);
+    component.alternarCurtida(post);
+
+    expect(post.liked_by).toEqual([]);
+    expect(post.likes).toBe(0);
+    expect(component.usuarioCurtiu(post)).toBeFalse();
   });
 });

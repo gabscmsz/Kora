@@ -102,9 +102,11 @@
                 [(ngModel)]="confirmarSenha"
                 autocomplete="new-password"
                 required>
-              <div class="form-text text-danger" *ngIf="confirmarSenha && usuario.password !== confirmarSenha">
+              @if (confirmarSenha && usuario.password !== confirmarSenha) {
+              <div class="form-text text-danger">
                 As senhas não coincidem.
               </div>
+              }
             </div>
 
             <div class="col-12 pt-2">
@@ -119,9 +121,11 @@
         </div>
       </form>
 
-      <div class="alert signup-alert mt-3" *ngIf="mensagem" role="alert">
+      @if (mensagem) {
+      <div class="alert alert-danger signup-alert mt-3" role="alert">
         {{ mensagem }}
       </div>
+      }
 
       <p class="signup-login text-center mt-3">
         Já tem uma conta? <a routerLink="/login">Entrar</a>

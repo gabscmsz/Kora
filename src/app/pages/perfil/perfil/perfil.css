@@ -172,6 +172,8 @@
 
 .profile-logout-btn {
   background: #292127;
+  width: 100%;
+  margin-left: 0;
 }
 
 .profile-logout-btn:hover {
@@ -266,16 +268,6 @@
   grid-column: 1;
 }
 
-.widget-user-image img,
-.widget-liked-image img {
-  display: block;
-  width: 112px;
-  height: 112px;
-  border: 2px solid #fff;
-  background: #f3d9d2;
-  object-fit: cover;
-}
-
 .widget-liked-image {
   margin-bottom: 2rem;
 }
@@ -364,11 +356,6 @@
     margin-top: 12px;
   }
 
-  .widget-user-image img {
-    width: 80px;
-    height: 80px;
-  }
-
   .widget-user-username {
     font-size: 1.35rem;
   }
@@ -395,6 +382,7 @@
 }
 
 .card-artist-liked {
+  position: relative;
   margin-top: 1rem;
   padding-top: 20px;
   padding-right: 10px;
@@ -452,16 +440,8 @@
   justify-content: center;
 }
 
-.artist-icon-image img {
+.artist-icon-image app-user-avatar {
   display: block;
-  width: 112px;
-  height: 112px;
-  min-width: 112px;
-  max-width: none;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #f3d9d2;
-  object-fit: cover;
 }
 
 @media (max-width: 767.98px) {
@@ -517,3 +497,20 @@
   line-height: 1.2;
 }
 
+.saved-events-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1199.98px) {
+  .saved-events-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card-artist-liked:hover .widget-liked-image app-user-avatar {
+  outline: 3px solid #a64047;
+  outline-offset: -3px;
+  border-radius: 50%;
+}

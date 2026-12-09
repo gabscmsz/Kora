@@ -8,6 +8,7 @@ import { Header } from '../../../components/header/header';
 import { Sidebar } from '../../../components/sidebar/sidebar';
 
 @Component({
+  standalone: true,
   imports: [FormsModule, NgSelectModule, RouterLink, Header, Sidebar],
   selector: 'app-editar-perfil',
   styleUrl: './editar-perfil.css',
@@ -27,7 +28,8 @@ export class EditarPerfil implements OnInit {
     city: '',
     state: '',
     fav_genres: [],
-    artists_liked: []
+    artists_liked: [],
+    events_saved: []
   };
 
   generosDisponiveis = ['MPB', 'Rock', 'Pop', 'Samba', 'Sertanejo', 'Funk', 'Rap', 'Jazz', 'Blues', 'Eletronica'];
@@ -72,6 +74,7 @@ export class EditarPerfil implements OnInit {
       next: usuario => {
         this.usuario = usuario;
         sessionStorage.setItem('usuarioLogado', JSON.stringify(usuario));
+        alert('Perfil atualizado com sucesso!');
         this.router.navigate(['/perfil']);
       },
       error: () => {

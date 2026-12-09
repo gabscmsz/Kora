@@ -1,26 +1,37 @@
-import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Usuario } from '../../models/usuario.model';
+import { UserAvatar } from '../user-avatar/user-avatar';
 
 @Component({
-  imports: [CommonModule, RouterLink],
+  standalone: true,
+  imports: [RouterLink, UserAvatar],
   selector: 'app-header',
   styleUrl: './header.css',
   templateUrl: './header.html',
 })
 export class Header {
   @Input() authMode = false;
+  @Output() searchChange = new EventEmitter<string>();
 
-  get usuarioLogado(): { name: string } | null {
+  onSearch(event: Event): void {
+    const input = event.target;
+    if (input instanceof HTMLInputElement) {
+      this.searchChange.emit(input.value);
+    }
+  }
+
+  get usuarioLogado(): Usuario | null {
     const usuarioSalvo = sessionStorage.getItem('usuarioLogado');
-    return usuarioSalvo ? JSON.parse(usuarioSalvo) : null;
+    if (!usuarioSalvo) {
+      return null;
+    }
+
+    const usuario: Usuario = JSON.parse(usuarioSalvo);
+    return usuario;
   }
 
   get nomeExibido(): string {
-    return this.usuarioLogado?.name || 'Entrar';
-  }
-
-  get fotoExibida(): string {
     return this.usuarioLogado?.name || 'Entrar';
   }
 

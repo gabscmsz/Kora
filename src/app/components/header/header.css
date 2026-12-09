@@ -100,19 +100,6 @@
   color: #292127;
 }
 
-.avatar {
-  display: inline-flex;
-  width: 28px;
-  height: 28px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: #f3d9d2;
-  color: #a64047;
-  font-size: 15px;
-  font-weight: 700;
-}
-
 .auth-home-link {
   margin-left: auto;
 }

@@ -1,63 +1,8 @@
 <div class="kora-detalhe-page">
-  <!-- TOPBAR -->
-  <header class="topbar">
-    <div class="topbar-left">
-      <a routerLink="/" class="brand">
-        <span class="brand-heart">♡</span>
-        <div class="brand-text">
-          <strong>Kora</strong>
-          <small>A CENA BATE AQUI</small>
-        </div>
-      </a>
-
-      <div class="search-pill">
-        <span>🔍</span>
-        <input type="text" placeholder="Busque artistas, eventos e novos sons" />
-      </div>
-    </div>
-
-    <div class="topbar-right">
-      <span class="location-label">LOCAL: BELO HORIZONTE, MG</span>
-      <a routerLink="/publicacoes/nova" class="topbar-link">Nova publicação</a>
-      <a routerLink="/perfil" class="user-chip">
-        <img
-          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
-          alt="Avatar do usuário"
-        />
-        <span>Ana</span>
-      </a>
-    </div>
-  </header>
+  <app-header></app-header>
 
   <div class="layout-shell">
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-      <div class="sidebar-block">
-        <span class="sidebar-eyebrow">EXPLORAR</span>
-        <nav class="sidebar-nav">
-          <a routerLink="/" class="nav-item"><span>⌂</span> Início</a>
-          <a routerLink="/artistas" class="nav-item"><span>♫</span> Artistas</a>
-          <a routerLink="/eventos" class="nav-item active"><span>📅</span> Eventos</a>
-        </nav>
-      </div>
-
-      <div class="sidebar-block">
-        <span class="sidebar-eyebrow">MEU RITMO</span>
-        <nav class="sidebar-nav">
-          <a routerLink="/perfil" class="nav-item"><span>👤</span> Meu perfil</a>
-        </nav>
-      </div>
-
-      <div class="city-card">
-        <span class="city-kicker">SUA CIDADE</span>
-        <strong>Belo Horizonte, MG</strong>
-        <p>Tem som bom perto de você.</p>
-      </div>
-
-      <div class="sidebar-footer">
-        <p>Kora. De coração e batida.<br />A cena local pulsa aqui.</p>
-      </div>
-    </aside>
+    <app-sidebar></app-sidebar>
 
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="content">

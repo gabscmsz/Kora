@@ -16,6 +16,9 @@
 
                 <form class="card post-create-card" (ngSubmit)="salvar()" #cadastroForm="ngForm" autocomplete="off">
                     <div class="card-body">
+                        @if (mensagem) {
+                        <div class="alert alert-danger post-create-alert" role="alert">{{ mensagem }}</div>
+                        }
 
                         <div class="row g-3 post-fields">
                             <div class="col-12">
@@ -25,16 +28,21 @@
                             </div>
 
                             <div class="card-body">
-                                <label class="form-label" for="image">Imagem (opicional)</label>
+                                <label class="form-label" for="image">Imagem (opcional)</label>
 
                                 <div class="post-image-preview">
-                                    <img *ngIf="post.image" [src]="post.image" alt="Imagem">
-                                    <span *ngIf="post.image.length === 0">Adicione uma imagem</span>
-                                    <span *ngIf="post.image.length > 0">{{ post.image.join(', ') }}</span>
+                                    @if (post.image[0]) {
+                                    <img [src]="post.image[0]" alt="Prévia da imagem da publicação">
+                                    <button class="post-image-remove" type="button" (click)="removerImagem(imageInput)">
+                                        Remover imagem
+                                    </button>
+                                    } @else {
+                                    <span>Adicione uma imagem</span>
+                                    }
                                 </div>
 
                                 <input id="image" class="form-control" type="file" name="image"
-                                    (change)="onFileSelected($event)">
+                                    accept="image/*" #imageInput (change)="onFileSelected($event)">
                             </div>
 
                             <div class="post-form-actions">
@@ -57,7 +65,7 @@
         </div>
 
         } @else {
-        <p>{{ mensagem }}</p>
+        <div class="alert alert-danger" role="alert">{{ mensagem }}</div>
         }
 
     </main>

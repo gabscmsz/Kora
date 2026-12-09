@@ -7,10 +7,10 @@ import { ArtistaService } from '../../../services/artista';
 import { PublicacaoService } from '../../../services/publicacao';
 import { Header } from '../../../components/header/header';
 import { Sidebar } from '../../../components/sidebar/sidebar';
-import { Footer } from '../../../components/footer/footer';
 
 @Component({
-  imports: [Header, Sidebar, Footer, FormsModule, RouterLink],
+  standalone: true,
+  imports: [Header, Sidebar, FormsModule, RouterLink],
   selector: 'app-publicacao-formulario',
   styleUrl: './publicacao-formulario.css',
   templateUrl: './publicacao-formulario.html',
@@ -23,6 +23,45 @@ export class PublicacaoFormulario implements OnInit {
 
   post: Publicacao = { id: '', artist_id: '', text: '', image: [], date: '', time: '', likes: 0 };
   mensagem: string = '';
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) {
+      return;
+    }
+
+    if (!file.type.startsWith('image/')) {
+      this.mensagem = 'Selecione um arquivo de imagem.';
+      input.value = '';
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      this.mensagem = 'A imagem deve ter no máximo 5 MB.';
+      input.value = '';
+      return;
+    }
+
+    this.mensagem = '';
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        this.post.image = [reader.result];
+        this.cdr.detectChanges();
+      }
+    };
+    reader.onerror = () => {
+      this.mensagem = 'Não foi possível ler a imagem selecionada.';
+      this.cdr.detectChanges();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  removerImagem(input: HTMLInputElement): void {
+    this.post.image = [];
+    input.value = '';
+  }
 
   ngOnInit(): void {
     const usuarioSalvo = sessionStorage.getItem('usuarioLogado');
@@ -41,6 +80,10 @@ export class PublicacaoFormulario implements OnInit {
         } else {
           this.mensagem = 'Somente artistas podem fazer publicações.';
         }
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.mensagem = 'Não foi possível carregar o perfil de artista.';
         this.cdr.detectChanges();
       }
     });

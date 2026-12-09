@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { Header } from '../../../components/header/header';
+import { Sidebar } from '../../../components/sidebar/sidebar';
 
 export interface Artista {
   id: number;
@@ -18,7 +19,7 @@ export interface Artista {
 @Component({
   selector: 'app-artistas',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, Header, Sidebar],
   templateUrl: './artistas.html',
   styleUrl: './artistas.css',
 })
@@ -90,6 +91,11 @@ export class Artistas implements OnInit {
   artistasFiltrados: Artista[] = [];
 
   ngOnInit(): void {
+    this.filtrarArtistas();
+  }
+
+  atualizarBusca(termo: string): void {
+    this.termoBusca = termo;
     this.filtrarArtistas();
   }
 

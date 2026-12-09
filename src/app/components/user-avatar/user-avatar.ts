@@ -28,12 +28,20 @@ export class UserAvatar implements OnChanges {
       return undefined;
     }
 
-    const path = photo
-      .replace(/\\/g, '/')
-      .replace(/^\.\/+public\//, '/')
-      .replace(/^public\//, '/');
+    let path = photo.split('\\').join('/');
+    if (path.startsWith('./')) {
+      let publicPath = path.slice(2);
+      while (publicPath.startsWith('/')) {
+        publicPath = publicPath.slice(1);
+      }
+      if (publicPath.startsWith('public/')) {
+        path = `/${publicPath.slice(7)}`;
+      }
+    } else if (path.startsWith('public/')) {
+      path = `/${path.slice(7)}`;
+    }
 
-    return /^https?:\/\//.test(path) || path.startsWith('/')
+    return path.startsWith('http://') || path.startsWith('https://') || path.startsWith('/')
       ? path
       : `/${path}`;
   }

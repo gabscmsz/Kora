@@ -12,7 +12,8 @@
         "Pop",
         "Sertanejo"
       ],
-      "artists_liked": []
+      "artists_liked": [],
+      "events_saved": []
     },
     {
       "id": "2",
@@ -26,7 +27,8 @@
         "Rock",
         "MPB"
       ],
-      "artists_liked": []
+      "artists_liked": [],
+      "events_saved": []
     },
     {
       "username": "new_user",
@@ -47,6 +49,13 @@
         "ART005",
         "ART006"
       ],
+      "events_saved": [
+        "FG-pOtFieIA",
+        "EV003",
+        "EV004",
+        "EV005",
+        "EV006"
+      ],
       "id": "Laq2rBh8hR4",
       "estado": "MG"
     },
@@ -63,7 +72,8 @@
         "Rock",
         "Alternativo"
       ],
-      "artists_liked": []
+      "artists_liked": [],
+      "events_saved": []
     },
     {
       "id": "5",
@@ -78,7 +88,8 @@
         "Hip Hop",
         "Trap"
       ],
-      "artists_liked": []
+      "artists_liked": [],
+      "events_saved": []
     },
     {
       "id": "6",
@@ -93,7 +104,8 @@
         "MPB",
         "Jazz"
       ],
-      "artists_liked": []
+      "artists_liked": [],
+      "events_saved": []
     },
     {
       "id": "7",
@@ -107,7 +119,8 @@
         "Eletronica",
         "Pop"
       ],
-      "artists_liked": []
+      "artists_liked": [],
+      "events_saved": []
     }
   ],
   "artistas": [
@@ -353,6 +366,55 @@
       "address": "Rua Doutor Avelar, 200",
       "price": 30,
       "ticket_link": ""
+    },
+    {
+      "owner_id": "DpA2fjNlfZk",
+      "artist_ids": [
+        "ART003",
+        "T9D_YaokMD4"
+      ],
+      "name": "Novo Evento Legal",
+      "description": "Evento",
+      "cover": "",
+      "genres": [
+        "Eletronica",
+        "Funk",
+        "Rock"
+      ],
+      "city": "ouro preto",
+      "state": "MG",
+      "date": "2026-12-26",
+      "time": "18:40",
+      "venue": "sad",
+      "address": "asd",
+      "price": 0,
+      "ticket_link": "",
+      "id": "x_HrtqoJi2A"
+    },
+    {
+      "owner_id": "T9D_YaokMD4",
+      "artist_ids": [
+        "T9D_YaokMD4",
+        "ART003",
+        "ART004"
+      ],
+      "name": "Novo Evento de Teste",
+      "description": "Um novo evento criado para teste",
+      "cover": "",
+      "genres": [
+        "Rock",
+        "Pop",
+        "Eletronica"
+      ],
+      "city": "Contagem",
+      "state": "MG",
+      "date": "2026-12-25",
+      "time": "12:00",
+      "venue": "Praça da Jabuticaba",
+      "address": "Av. ......",
+      "price": 0,
+      "ticket_link": "",
+      "id": "qkvslZW-9TY"
     }
   ],
   "publicacoes": [
@@ -372,7 +434,8 @@
       "image": [],
       "date": "2026-11-29",
       "time": "13:47",
-      "likes": 0
+      "likes": 0,
+      "liked_by": []
     },
     {
       "id": "N8H46AJtPhA",
@@ -381,7 +444,8 @@
       "image": [],
       "date": "2026-11-30",
       "time": "07:56",
-      "likes": 0
+      "likes": 0,
+      "liked_by": []
     },
     {
       "id": "PUB004",
@@ -435,8 +499,8 @@
       "image": [],
       "date": "2026-11-24",
       "time": "11:30",
-      "likes": 0
+      "likes": 0,
+      "liked_by": []
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }

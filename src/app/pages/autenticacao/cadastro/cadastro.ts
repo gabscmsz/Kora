@@ -1,5 +1,4 @@
-import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { Router, RouterLink } from '@angular/router';
@@ -8,7 +7,8 @@ import { Usuario } from '../../../models/usuario.model';
 import { UsuarioService } from '../../../services/usuario.service';
 
 @Component({
-  imports: [CommonModule, FormsModule, NgSelectModule, RouterLink, Header],
+  standalone: true,
+  imports: [FormsModule, NgSelectModule, RouterLink, Header],
   selector: 'app-cadastro',
   styleUrl: './cadastro.css',
   templateUrl: './cadastro.html',
@@ -16,6 +16,7 @@ import { UsuarioService } from '../../../services/usuario.service';
 export class Cadastro {
   private usuarioService = inject(UsuarioService);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
 
   usuario: Usuario = {
     username: '',
@@ -25,7 +26,8 @@ export class Cadastro {
     city: '',
     state: '',
     fav_genres: [],
-    artists_liked: []
+    artists_liked: [],
+    events_saved: []
   };
 
   confirmarSenha = '';
@@ -43,9 +45,9 @@ export class Cadastro {
     'Eletronica'
   ];
 
-    estados = [
-      "AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA", "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO"
-    ]
+  estados = [
+    "AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA", "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO"
+  ]
   cadastrar(): void {
     this.mensagem = '';
 
@@ -54,9 +56,36 @@ export class Cadastro {
       return;
     }
 
-    this.usuarioService.incluirUsuario(this.usuario).subscribe({
-      next: () => this.router.navigate(['/login']),
-      error: () => this.mensagem = 'Nao foi possivel cadastrar o usuario.'
+    const username = this.usuario.username.trim().toLowerCase();
+
+    this.usuarioService.getUsuarios().subscribe({
+      next: usuarios => {
+        const usuarioExistente = usuarios.some(
+          usuario => usuario.username.trim().toLowerCase() === username
+        );
+
+        if (usuarioExistente) {
+          this.mensagem = 'Nome de usuário indisponível.';
+          this.cdr.detectChanges();
+          return;
+        }
+
+        this.usuario.username = this.usuario.username.trim();
+        this.usuarioService.incluirUsuario(this.usuario).subscribe({
+          next: () => {
+            alert('Cadastro realizado com sucesso!');
+            this.router.navigate(['/login']);
+          },
+          error: () => {
+            this.mensagem = 'Nao foi possivel cadastrar o usuario.';
+            this.cdr.detectChanges();
+          }
+        });
+      },
+      error: () => {
+        this.mensagem = 'Nao foi possivel verificar o nome de usuário.';
+        this.cdr.detectChanges();
+      }
     });
   }
 }

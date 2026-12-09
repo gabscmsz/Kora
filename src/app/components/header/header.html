@@ -5,13 +5,14 @@
     <small>A CENA BATE AQUI</small>
   </a>
 
-  <ng-container *ngIf="!authMode; else authLinks">
+  @if (!authMode) {
     <form class="pesquisa" role="search" (submit)="$event.preventDefault()">
       <span aria-hidden="true">⌕</span>
       <input
         type="search"
         placeholder="Busque artistas, eventos e novos sons"
-        aria-label="Buscar artistas e eventos">
+        aria-label="Buscar artistas e eventos"
+        (input)="onSearch($event)">
     </form>
 
     <span class="tagline">LOCAL. INDEPENDENTE. SEU.</span>
@@ -21,14 +22,12 @@
     </a>
 
     <a class="usuario" [routerLink]="linkUsuario">
-      <span class="avatar" aria-hidden="true">{{ inicialUsuario }}</span>
+      <app-user-avatar [name]="nomeExibido" [size]="28"></app-user-avatar>
       <strong>{{ nomeExibido }}</strong>
     </a>
-  </ng-container>
-
-  <ng-template #authLinks>
+  } @else {
     <a class="auth-home-link" routerLink="/">
       Explorar sem entrar <span aria-hidden="true">→</span>
     </a>
-  </ng-template>
+  }
 </header>

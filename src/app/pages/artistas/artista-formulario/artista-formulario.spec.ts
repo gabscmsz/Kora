@@ -46,7 +46,8 @@ describe('ArtistaFormulario', () => {
       city: '',
       state: '',
       fav_genres: [],
-      artists_liked: []
+      artists_liked: [],
+      events_saved: []
     }));
     spyOn(artistaService, 'incluirArtista').and.returnValue(of(component.artista));
     spyOn(router, 'navigate');
@@ -72,7 +73,8 @@ describe('ArtistaFormulario', () => {
       city: '',
       state: '',
       fav_genres: [],
-      artists_liked: []
+      artists_liked: [],
+      events_saved: []
     }));
     spyOn(artistaService, 'incluirArtista').and.returnValue(of(component.artista));
 

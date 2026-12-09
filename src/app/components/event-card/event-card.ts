@@ -18,6 +18,7 @@ export interface EventoCardItem {
 export type EventoComId = Evento & { id: string | number };
 
 @Component({
+  standalone: true,
   imports: [RouterLink],
   selector: 'app-event-card',
   styleUrl: './event-card.css',
@@ -66,12 +67,20 @@ function formatarCapa(cover: string): string {
     return '/assets/img/user3-128x128.jpg';
   }
 
-  const caminho = cover
-    .replace(/\\/g, '/')
-    .replace(/^\.\/+public\//, '/')
-    .replace(/^public\//, '/');
+  let caminho = cover.split('\\').join('/');
+  if (caminho.startsWith('./')) {
+    let caminhoPublico = caminho.slice(2);
+    while (caminhoPublico.startsWith('/')) {
+      caminhoPublico = caminhoPublico.slice(1);
+    }
+    if (caminhoPublico.startsWith('public/')) {
+      caminho = `/${caminhoPublico.slice(7)}`;
+    }
+  } else if (caminho.startsWith('public/')) {
+    caminho = `/${caminho.slice(7)}`;
+  }
 
-  return /^https?:\/\//.test(caminho) || caminho.startsWith('/')
+  return caminho.startsWith('http://') || caminho.startsWith('https://') || caminho.startsWith('/')
     ? caminho
     : `/${caminho}`;
 }
@@ -84,7 +93,7 @@ function formatarDiaMes(value: string): [string, string] {
 
   return [
     String(date.getDate()).padStart(2, '0'),
-    date.toLocaleDateString('pt-BR', { month: 'short' }).replace(/\.$/, '').toUpperCase(),
+    date.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '').toUpperCase(),
   ];
 }
 
@@ -96,22 +105,41 @@ function formatarDataHorario(dateValue: string, time: string): string {
   const diaFormatado = diaSemana
     ? `${diaSemana.charAt(0).toUpperCase()}${diaSemana.slice(1)}`
     : '';
-  const horario = /^(\d{1,2}):(\d{2})$/.exec(time);
-  const horarioFormatado = horario
-    ? Number(horario[2]) === 0
-      ? `${Number(horario[1])}h`
-      : `${Number(horario[1])}h${horario[2]}`
+  const partesHorario = time.split(':');
+  const hora = Number(partesHorario[0]);
+  const minuto = Number(partesHorario[1]);
+  const horaValida = (partesHorario[0].length === 1 || partesHorario[0].length === 2)
+    && partesHorario[0].split('').every(caractere => caractere >= '0' && caractere <= '9');
+  const minutoValido = partesHorario[1]?.length === 2
+    && partesHorario[1].split('').every(caractere => caractere >= '0' && caractere <= '9');
+  const horarioValido = partesHorario.length === 2
+    && horaValida
+    && minutoValido;
+  const horarioFormatado = horarioValido
+    ? minuto === 0
+      ? `${hora}h`
+      : `${hora}h${String(minuto).padStart(2, '0')}`
     : time;
 
   return [diaFormatado, horarioFormatado].filter(Boolean).join(', ');
 }
 
 function criarDataLocal(value: string): Date | null {
-  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
-  if (!match) {
+  const partesData = value.slice(0, 10).split('-');
+  if (
+    partesData.length !== 3 ||
+    partesData[0].length !== 4 ||
+    partesData[1].length !== 2 ||
+    partesData[2].length !== 2 ||
+    !partesData.every(parte => parte.split('').every(caractere => caractere >= '0' && caractere <= '9'))
+  ) {
     return null;
   }
 
-  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  const ano = Number(partesData[0]);
+  const mes = Number(partesData[1]);
+  const dia = Number(partesData[2]);
+  const date = new Date(ano, mes - 1, dia);
+
   return Number.isNaN(date.getTime()) ? null : date;
 }

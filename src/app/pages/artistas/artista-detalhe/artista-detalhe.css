@@ -318,15 +318,6 @@ color: #fff;
   grid-column: 1;
 }
 
-.widget-artist-image img {
-  display: block;
-  width: 112px;
-  height: 112px;
-  border: 2px solid #292127;
-  background: #eee6e2;
-  object-fit: cover;
-}
-
 .widget-artist-header .profile-like-btn .profile-edit-btn {
   grid-column: 3;
   margin: 0;
@@ -442,6 +433,23 @@ color: #fff;
   font-size: 0.875rem;
 }
 
+.artist-events-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 1rem;
+}
+
+.artist-events-empty {
+  color: #81757a;
+}
+
+@media (max-width: 1199.98px) {
+  .artist-events-list {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 575.98px) {
   .widget-artist-header.text-bg-primary {
     grid-template-columns: auto minmax(0, 1fr);
@@ -454,11 +462,6 @@ color: #fff;
     grid-column: 2;
     justify-self: start;
     margin-top: 12px;
-  }
-
-  .widget-artist-image img {
-    width: 80px;
-    height: 80px;
   }
 
   .widget-artist-artistname {

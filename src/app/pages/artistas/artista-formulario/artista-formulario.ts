@@ -10,6 +10,7 @@ import { Sidebar } from '../../../components/sidebar/sidebar';
 import { NgSelectModule } from '@ng-select/ng-select';
 
 @Component({
+  standalone: true,
   imports: [FormsModule, RouterLink, NgSelectModule ,Header, Sidebar],
   selector: 'app-artista-formulario',
   styleUrl: './artista-formulario.css',
@@ -42,6 +43,12 @@ export class ArtistaFormulario implements OnInit {
   mensagem: string = '';
 
   ngOnInit(): void {
+    const usuarioSalvo = sessionStorage.getItem('usuarioLogado');
+    if (!usuarioSalvo) {
+      this.router.navigate(['/login']);
+      return;
+    }
+
     const id = this.route.snapshot.params['id'];
 
     if (id) {
@@ -52,12 +59,6 @@ export class ArtistaFormulario implements OnInit {
           this.cdr.detectChanges();
         }
       });
-      return;
-    }
-
-    const usuarioSalvo = sessionStorage.getItem('usuarioLogado');
-    if (!usuarioSalvo) {
-      this.router.navigate(['/login']);
       return;
     }
 

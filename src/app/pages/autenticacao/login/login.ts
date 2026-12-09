@@ -1,5 +1,4 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Header } from '../../../components/header/header';
@@ -8,7 +7,7 @@ import { UsuarioService } from '../../../services/usuario.service';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, Header],
+  imports: [FormsModule, RouterLink, Header],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',

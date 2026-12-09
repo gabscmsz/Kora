@@ -1,27 +1,21 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { Header } from '../../../components/header/header';
+import { Sidebar } from '../../../components/sidebar/sidebar';
+import { EventCard, EventoCardItem } from '../../../components/event-card/event-card';
 
-export interface EventoItem {
-  id: number;
-  dia: string;
-  mes: string;
-  titulo: string;
-  artistaGenero: string;
+export interface EventoItem extends EventoCardItem {
   categoriaRitmo: string;
   localBairro: string;
   cidadeEstado: string;
-  dataHorario: string;
   periodoFiltro: string;
-  precoBadge: string;
-  imagem: string;
 }
 
 @Component({
   selector: 'app-eventos',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, Header, Sidebar, EventCard],
   templateUrl: './eventos.html',
   styleUrl: './eventos.css',
 })
@@ -102,6 +96,11 @@ export class Eventos implements OnInit {
   eventosFiltrados: EventoItem[] = [];
 
   ngOnInit(): void {
+    this.filtrarEventos();
+  }
+
+  atualizarBusca(termo: string): void {
+    this.termoBusca = termo;
     this.filtrarEventos();
   }
 

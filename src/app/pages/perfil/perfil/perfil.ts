@@ -1,16 +1,19 @@
 import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { Usuario } from '../../../models/usuario.model';
 import { UsuarioService } from '../../../services/usuario.service';
 import { ArtistaService } from '../../../services/artista';
 import { Header } from '../../../components/header/header';
 import { Sidebar } from '../../../components/sidebar/sidebar';
-import { Artistas } from '../../artistas/artistas/artistas';
 import { Artista } from '../../../models/artista.model';
+import { Evento } from '../../../models/evento.model';
+import { EventoService } from '../../../services/evento';
+import { EventCard, EventoCardItem, EventoComId, criarEventoCardItem } from '../../../components/event-card/event-card';
+import { UserAvatar } from '../../../components/user-avatar/user-avatar';
 
 @Component({
-  imports: [CommonModule, RouterLink, Header, Sidebar],
+  standalone: true,
+  imports: [RouterLink, Header, Sidebar, EventCard, UserAvatar],
   selector: 'app-perfil',
   styleUrl: './perfil.css',
   templateUrl: './perfil.html',
@@ -18,6 +21,7 @@ import { Artista } from '../../../models/artista.model';
 export class Perfil implements OnInit {
   private usuarioService = inject(UsuarioService);
   private artistaService = inject(ArtistaService);
+  private eventoService = inject(EventoService);
   private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
 
@@ -25,10 +29,14 @@ export class Perfil implements OnInit {
   artistaId?: string | number;
   artistaName?: string;
   artistaFoto?: string;
-  artistaGenres?: any[];
+  artistaGenres?: string[];
   liked_artists: Artista[] = []
+  saved_events: EventoCardItem[] = [];
   mensagem = '';
   nav_liked = true;
+  private artistasDisponiveis: Artista[] = [];
+  private eventosDisponiveis: Evento[] = [];
+  private eventosSalvosIds: string[] = [];
 
   ngOnInit(): void {
     const usuarioSalvo = sessionStorage.getItem('usuarioLogado');
@@ -47,13 +55,15 @@ export class Perfil implements OnInit {
     this.usuarioService.getUsuarioById(usuarioLogado.id).subscribe({
       next: usuario => {
         this.usuario = usuario;
-
+        this.eventosSalvosIds = (usuario.events_saved ?? []).map(String);
 
         this.artistaService.getArtistas().subscribe({
           next: artistas => {
+            this.artistasDisponiveis = artistas;
             this.liked_artists = artistas.filter(
-              (artista: Artista) => usuario.artists_liked.includes(String(artista.id))
+              (artista: Artista) => (usuario.artists_liked ?? []).includes(String(artista.id))
             );
+            this.atualizarEventosSalvos();
 
             this.cdr.detectChanges();
 
@@ -63,13 +73,25 @@ export class Perfil implements OnInit {
 
             this.artistaId = artistaEncontrado?.id;
             this.artistaName = artistaEncontrado?.stage_name;
-            this.artistaFoto = this.formatarFotoArtista(artistaEncontrado?.photo);
+            this.artistaFoto = artistaEncontrado?.photo;
             this.artistaGenres = artistaEncontrado?.genres ?? [];
 
             this.cdr.detectChanges();
           },
           error: () => {
             this.mensagem = 'Nao foi possivel carregar o perfil de artista.';
+            this.cdr.detectChanges();
+          }
+        });
+
+        this.eventoService.getEventos().subscribe({
+          next: eventos => {
+            this.eventosDisponiveis = eventos;
+            this.atualizarEventosSalvos();
+            this.cdr.detectChanges();
+          },
+          error: () => {
+            this.mensagem = 'Nao foi possivel carregar os eventos salvos.';
             this.cdr.detectChanges();
           }
         });
@@ -86,15 +108,12 @@ export class Perfil implements OnInit {
     this.router.navigate(['/login']);
   }
 
-  private formatarFotoArtista(photo?: string): string | undefined {
-    if (!photo) {
-      return undefined;
-    }
-
-    return photo
-      .replace(/\\/g, '/')
-      .replace(/^\.\/+public\//, '/')
-      .replace(/^public\//, '/');
+  private atualizarEventosSalvos(): void {
+    this.saved_events = this.eventosDisponiveis
+      .filter((evento): evento is EventoComId =>
+        evento.id != null && this.eventosSalvosIds.includes(String(evento.id))
+      )
+      .map(evento => criarEventoCardItem(evento, this.artistasDisponiveis));
   }
 
   exibirCurtidas(): void {

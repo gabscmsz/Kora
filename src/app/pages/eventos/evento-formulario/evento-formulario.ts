@@ -11,6 +11,7 @@ import { EventoService } from '../../../services/evento';
 import { ArtistaService } from '../../../services/artista';
 
 @Component({
+  standalone: true,
   imports: [FormsModule, NgSelectModule, Header, Sidebar, RouterLink],
   selector: 'app-evento-formulario',
   styleUrl: './evento-formulario.css',
@@ -46,10 +47,29 @@ export class EventoFormulario implements OnInit {
 
   ngOnInit(): void {
     const id = this.route.snapshot.params['id'];
+    const usuarioSalvo = sessionStorage.getItem('usuarioLogado');
+    if (!usuarioSalvo) {
+      this.router.navigate(['/login']);
+      return;
+    }
+
+    const usuario: Usuario = JSON.parse(usuarioSalvo);
 
     this.artistaService.getArtistas().subscribe({
-      next: (dado) => {
-        this.artistas = dado;
+      next: artistas => {
+        this.artistas = artistas;
+        if (!id) {
+          const artista = artistas.find(
+            item => String(item.user_id) === String(usuario.id)
+          );
+          if (artista) {
+            this.evento.owner_id = artista.id!;
+          }
+        }
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.mensagem = 'Não foi possível carregar os artistas.';
         this.cdr.detectChanges();
       }
     });
@@ -65,30 +85,7 @@ export class EventoFormulario implements OnInit {
           this.cdr.detectChanges();
         }
       });
-    } else {
-      const usuarioSalvo = sessionStorage.getItem('usuarioLogado');
-      if (usuarioSalvo) {
-        const usuario: Usuario = JSON.parse(usuarioSalvo);
-      
-        this.artistaService.getArtistas().subscribe({
-          next: (artistas) => {
-            const artista = artistas.find(
-              (artista: Artista) => artista?.user_id == usuario.id
-            );
-
-            if(artista) {
-              this.evento.owner_id = artista.id!;
-            }
-            this.cdr.detectChanges();
-          },
-          error: () => {
-            this.mensagem = 'Não foi possível carregar seus dados.';
-            this.cdr.detectChanges();
-          }
-        })
-      }
     }
-
   }
 
   salvar(): void {
@@ -136,8 +133,12 @@ export class EventoFormulario implements OnInit {
     });
   }
 
-  carregarCapa(event: any): void {
-    const foto = event.target.files[0];
-    this.evento.cover = './/public/img/' + foto.name;
+  carregarCapa(event: Event): void {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || !input.files?.length) {
+      return;
+    }
+
+    this.evento.cover = './/public/img/' + input.files[0].name;
   }
 }

@@ -1,79 +1,8 @@
 <div class="kora-home">
-  <!-- TOPBAR -->
-  <header class="topbar">
-    <div class="topbar-left">
-      <a routerLink="/" class="brand">
-        <span class="brand-heart">♡</span>
-        <div class="brand-info">
-          <strong>Kora</strong>
-          <small>A CENA BATE AQUI</small>
-        </div>
-      </a>
-
-      <div class="search-pill">
-        <span class="search-icon">🔍</span>
-        <input
-          type="text"
-          placeholder="Busque artistas, eventos e novos sons"
-          [(ngModel)]="termoBusca"
-          (input)="aplicarFiltros()"
-        />
-      </div>
-    </div>
-
-    <div class="topbar-right">
-      <span class="topbar-location">LOCAL: BELO HORIZONTE, MG</span>
-      <a routerLink="/publicacoes/nova" class="topbar-link">Nova publicação</a>
-      <a routerLink="/perfil" class="user-chip">
-        <img
-          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
-          alt="Avatar do usuário"
-        />
-        <span>Ana</span>
-      </a>
-    </div>
-  </header>
+  <app-header (searchChange)="atualizarBusca($event)"></app-header>
 
   <div class="shell">
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-      <div class="nav-block">
-        <span class="nav-title">EXPLORAR</span>
-        <nav class="nav-list">
-          <a routerLink="/" class="nav-link active">
-            <span>⌂</span> Início
-          </a>
-          <a routerLink="/artistas" class="nav-link">
-            <span>♫</span> Artistas
-          </a>
-          <a routerLink="/eventos" class="nav-link">
-            <span>📅</span> Eventos
-          </a>
-        </nav>
-      </div>
-
-      <div class="nav-block">
-        <span class="nav-title">MEU RITMO</span>
-        <nav class="nav-list">
-          <a routerLink="/perfil" class="nav-link">
-            <span>👤</span> Meu perfil
-          </a>
-        </nav>
-      </div>
-
-      <div class="city-card">
-        <div class="city-card-top">
-          <span>SUA CIDADE</span>
-          <span>📍</span>
-        </div>
-        <strong>Belo Horizonte (MG)</strong>
-        <p>Tem som bom perto de você.</p>
-      </div>
-
-      <div class="sidebar-bottom">
-        <p>Kora. De coração e batida.<br />A cena local pulsa aqui.</p>
-      </div>
-    </aside>
+    <app-sidebar></app-sidebar>
 
     <!-- ÁREA PRINCIPAL -->
     <main class="main-area">
@@ -99,15 +28,19 @@
       <section class="filter-strip">
         <div class="filter-box">
           <label>EM QUAL CIDADE</label>
-          <select [(ngModel)]="cidadeSelecionada" (change)="aplicarFiltros()">
-            <option *ngFor="let cidade of cidades" [value]="cidade">{{ cidade }}</option>
+          <select name="cidade" [(ngModel)]="cidadeSelecionada" (change)="aplicarFiltros()">
+            @for (cidade of cidades; track cidade) {
+            <option [value]="cidade">{{ cidade }}</option>
+            }
           </select>
         </div>
 
         <div class="filter-box">
           <label>QUAL RITMO</label>
-          <select [(ngModel)]="generoSelecionado" (change)="aplicarFiltros()">
-            <option *ngFor="let genero of generos" [value]="genero">{{ genero }}</option>
+          <select name="genero" [(ngModel)]="generoSelecionado" (change)="aplicarFiltros()">
+            @for (genero of generos; track genero) {
+            <option [value]="genero">{{ genero }}</option>
+            }
           </select>
         </div>
 
@@ -138,7 +71,8 @@
             </div>
 
             <div class="artists-two-col">
-              <article class="artist-mini-card" *ngFor="let artista of artistasExibidos">
+              @for (artista of artistasExibidos; track artista.id) {
+              <article class="artist-mini-card">
                 <div class="mini-img-wrap">
                   <img [src]="artista.imagem" [alt]="artista.nome" />
                 </div>
@@ -149,6 +83,7 @@
                   Conhecer artista →
                 </a>
               </article>
+                }
             </div>
           </section>
 
@@ -156,40 +91,21 @@
           <section class="community-section">
             <h2>O que rola na comunidade</h2>
 
-            <article class="post-card" *ngFor="let pub of publicacoes">
-              <div class="post-top">
-                <div class="post-author">
-                  <img [src]="pub.avatar" [alt]="pub.autor" />
-                  <div>
-                    <strong>{{ pub.autor }}</strong>
-                    <span>{{ pub.autorHandle }} • {{ pub.tempoRelativo }}</span>
-                  </div>
-                </div>
-                <span class="post-badge">DESTAQUE</span>
-              </div>
-
-              <p class="post-text">{{ pub.texto }}</p>
-
-              <div class="post-media">
-                <img [src]="pub.imagem" [alt]="pub.legendaImagem" />
-              </div>
-
-              <p class="post-caption">{{ pub.legendaImagem }}</p>
-
-              <div class="post-actions">
-                <button
-                  type="button"
-                  class="action-btn"
-                  [class.liked]="pub.curtido"
-                  (click)="alternarCurtida(pub)"
-                >
-                  {{ pub.curtido ? '♥' : '♡' }} {{ pub.curtidas }} curtidas
-                </button>
-                <a routerLink="/eventos" class="action-link">
-                  💬 {{ pub.comentarios }} comentários
-                </a>
-              </div>
-            </article>
+            @for (pub of publicacoes; track pub.id) {
+              <app-post-card
+                [authorName]="pub.autor"
+                [authorSubtitle]="pub.autorHandle + ' • ' + pub.tempoRelativo"
+                [avatar]="pub.avatar"
+                [text]="pub.texto"
+                [image]="pub.imagem"
+                [imageAlt]="pub.legendaImagem"
+                [caption]="pub.legendaImagem"
+                [likes]="pub.curtidas"
+                [liked]="pub.curtido"
+                [highlighted]="true"
+                (like)="alternarCurtida(pub)">
+              </app-post-card>
+            }
           </section>
         </div>
 
@@ -201,7 +117,8 @@
             <h3>Seu próximo rolê</h3>
 
             <ul class="role-list">
-              <li class="role-item" *ngFor="let role of proximosRoles">
+              @for (role of proximosRoles; track role.id) {
+              <li class="role-item">
                 <div class="date-box">
                   <strong>{{ role.dia }}</strong>
                   <span>{{ role.mes }}</span>
@@ -211,6 +128,7 @@
                   <span>{{ role.localCidade }}</span>
                 </div>
               </li>
+              }
             </ul>
 
             <a routerLink="/eventos" class="card-footer-link">Ver programação →</a>
@@ -237,16 +155,6 @@
         </aside>
       </div>
 
-      <!-- FOOTER -->
-      <footer class="home-footer">
-        <span>Kora © 2026</span>
-        <div class="footer-nav">
-          <a routerLink="/">Feito para a cena local</a>
-          <a routerLink="/">Sobre</a>
-          <a routerLink="/">Privacidade</a>
-          <a routerLink="/">Termos</a>
-        </div>
-      </footer>
     </main>
   </div>
 </div>

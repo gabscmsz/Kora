@@ -60,9 +60,11 @@
         </div>
       </form>
 
-      <div *ngIf="mensagem" class="alert login-alert mt-3" role="alert">
+      @if (mensagem) {
+      <div class="alert alert-danger login-alert mt-3" role="alert">
         {{ mensagem }}
       </div>
+      }
 
       <p class="login-signup text-center mt-4">
         Ainda não tem uma conta?

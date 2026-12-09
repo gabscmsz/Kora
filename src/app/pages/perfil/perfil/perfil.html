@@ -12,7 +12,7 @@
 
             <div class="widget-user-header text-bg-primary">
               <div class="widget-user-image">
-                <img class="rounded-circle" src="../assets/img/user3-128x128.jpg" alt="">
+                <app-user-avatar [name]="usuario?.name || ''" [size]="112" [mobileSize]="80"></app-user-avatar>
               </div>
               <div class="widget-user-details">
                 <h3 class="widget-user-username">{{usuario?.name}}</h3>
@@ -42,6 +42,9 @@
 
       <div class="col-md-8">
         <br>
+        @if (mensagem) {
+        <div class="alert alert-danger artist-form-alert" role="alert">{{mensagem}}</div>
+        }
         <ul class="nav nav-tabs">
           <li class="nav-item">
             <button class="nav-link" [class.active]="nav_liked" (click)="exibirCurtidas()">
@@ -50,12 +53,12 @@
           </li>
           <li class="nav-item">
             <button class="nav-link" [class.active]="!nav_liked" (click)="exibirEventos()">
-              Eventos salvos
+              Eventos salvos ({{usuario?.events_saved?.length ?? 0}})
             </button>
           </li>
         </ul>
         <br>
-        <section>gi
+        <section>
           @if (nav_liked) {
           <div class="row gap-4">
             @for (artista of liked_artists; track artista.id) {
@@ -63,7 +66,7 @@
               <a class="widget-liked" [routerLink]="['/artistas/', artista.id ]">
                 <div class="row card-artist-liked">
                   <div class="widget-liked-image col-md-5 ">
-                    <img class="rounded-circle" [src]="[]" alt="">
+                    <app-user-avatar [name]="artista.stage_name" [photo]="artista.photo" [size]="112"></app-user-avatar>
                   </div>
                   <div class="col-md-7">
                     <p>{{artista.stage_name}}</p>
@@ -81,7 +84,14 @@
 
           </div>
         }@else {
-          <p>Teste</p>
+          <div class="saved-events-list">
+          @for (evento of saved_events; track evento.id) {
+            <app-event-card [evento]="evento"></app-event-card>
+          } @empty {
+          <p class="profile-saved-empty">Você ainda não tem nenhum evento salvo.</p>
+          <a [routerLink]="['/eventos']">Explore eventos perto de você.</a>
+          }
+        </div>
         }
         </section>
       </div>
@@ -94,8 +104,7 @@
 
           <div class="row">
             <div class="col-md-4 artist-icon-image">
-              <img class="rounded-circle" [src]="artistaFoto || '/assets/img/user3-128x128.jpg'"
-                [alt]="artistaName || 'Foto do artista'">
+              <app-user-avatar [name]="artistaName || ''" [photo]="artistaFoto" [size]="112"></app-user-avatar>
             </div>
 
             <div class="col-md-8">
@@ -127,7 +136,7 @@
           </button>
           }
         </section>
-        <section class="profile-side-card">
+        <section>
           <button class="btn profile-logout-btn" type="button" (click)="sair()">
             Sair
           </button>
