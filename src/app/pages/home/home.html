@@ -72,19 +72,22 @@
 
             <div class="artists-two-col">
               @for (artista of artistasExibidos; track artista.id) {
-              <article class="artist-mini-card">
+              <a class="artist-mini-card" [routerLink]="['/artistas', artista.id]">
                 <div class="mini-img-wrap">
                   <img [src]="artista.imagem" [alt]="artista.nome" />
                 </div>
                 <h3>{{ artista.nome }}</h3>
                 <span class="mini-city">{{ artista.cidadeEstado }}</span>
                 <span class="mini-genre">{{ artista.generoTag }}</span>
-                <a [routerLink]="['/artistas', artista.id]" class="mini-cta">
+                <span class="mini-cta">
                   Conhecer artista →
-                </a>
-              </article>
-                }
+                </span>
+              </a>
+              }
             </div>
+            @if (mensagemArtistas) {
+            <p role="alert">{{ mensagemArtistas }}</p>
+            }
           </section>
 
           <!-- O QUE ROLA NA COMUNIDADE -->
@@ -119,17 +122,22 @@
             <ul class="role-list">
               @for (role of proximosRoles; track role.id) {
               <li class="role-item">
-                <div class="date-box">
-                  <strong>{{ role.dia }}</strong>
-                  <span>{{ role.mes }}</span>
-                </div>
-                <div class="role-info">
-                  <strong>{{ role.titulo }}</strong>
-                  <span>{{ role.localCidade }}</span>
-                </div>
+                <a class="role-link" [routerLink]="['/eventos', role.id]">
+                  <div class="date-box">
+                    <strong>{{ role.dia }}</strong>
+                    <span>{{ role.mes }}</span>
+                  </div>
+                  <div class="role-info">
+                    <strong>{{ role.titulo }}</strong>
+                    <span>{{ role.localCidade }}</span>
+                  </div>
+                </a>
               </li>
               }
             </ul>
+            @if (mensagemEventos) {
+            <p role="alert">{{ mensagemEventos }}</p>
+            }
 
             <a routerLink="/eventos" class="card-footer-link">Ver programação →</a>
           </section>

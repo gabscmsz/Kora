@@ -6,6 +6,11 @@
 
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="content">
+      @if (mensagem) {
+      <p role="alert">{{ mensagem }}</p>
+      }
+
+      @if (evento) {
       <div class="breadcrumb">
         <a routerLink="/eventos">Eventos</a>
         <span>/</span>
@@ -68,6 +73,7 @@
       <div class="back-row">
         <a routerLink="/eventos" class="btn btn-outline">← Voltar para eventos</a>
       </div>
+      }
 
       <!-- FOOTER -->
       <footer class="page-footer">

@@ -95,7 +95,9 @@
             }
           </div>
           } @else {
-            <p class="empty-msg">Nenhum encontro encontrado para os filtros selecionados.</p>
+          <p class="empty-msg" [attr.role]="mensagem ? 'alert' : null">
+            {{ mensagem || 'Nenhum encontro encontrado para os filtros selecionados.' }}
+          </p>
           }
 
           <p class="login-hint">

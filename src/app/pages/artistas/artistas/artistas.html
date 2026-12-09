@@ -44,12 +44,12 @@
 
       <!-- LISTAGEM DE ARTISTAS -->
       <section class="artists-section">
-        <h2 class="section-heading">Em destaque em Belo Horizonte</h2>
+        <h2 class="section-heading">Artistas em destaque</h2>
 
         @if (artistasFiltrados.length > 0) {
         <div class="artists-grid">
           @for (artista of artistasFiltrados; track artista.id) {
-          <article class="artist-card">
+          <a class="artist-card" [routerLink]="['/artistas', artista.id]">
             <div class="card-image-wrapper">
               <img [src]="artista.imagem" [alt]="artista.nome" />
               <span class="genre-pill">{{ artista.generoTag }}</span>
@@ -60,20 +60,21 @@
               <span class="artist-location">{{ artista.cidade }} ({{ artista.estado }})</span>
               <p class="artist-bio">{{ artista.bio }}</p>
 
-              <a
-                [routerLink]="['/artistas', artista.id]"
+              <span
                 class="btn full-width"
                 [class.btn-primary]="artista.destaque"
                 [class.btn-outline]="!artista.destaque"
               >
                 Conhecer artista →
-              </a>
+              </span>
             </div>
-          </article>
+          </a>
           }
         </div>
         } @else {
-          <p class="empty-state">Nenhum artista encontrado com os filtros selecionados.</p>
+        <p class="empty-state" [attr.role]="mensagem ? 'alert' : null">
+          {{ mensagem || 'Nenhum artista encontrado com os filtros selecionados.' }}
+        </p>
         }
       </section>
 

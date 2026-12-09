@@ -2,9 +2,11 @@ import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Header } from '../../../components/header/header';
 import { Sidebar } from '../../../components/sidebar/sidebar';
+import { EventoService } from '../../../services/evento';
+import { Evento } from '../../../models/evento.model';
 
 export interface DetalheEvento {
-  id: number;
+  id: string | number;
   titulo: string;
   artistaGenero: string;
   descricao: string;
@@ -27,32 +29,59 @@ export interface DetalheEvento {
 export class EventoDetalhe implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private eventoService = inject(EventoService);
 
-  evento: DetalheEvento = {
-    id: 1,
-    titulo: 'Sons do Quintal',
-    artistaGenero: 'Lia Maré • MPB / Folk',
-    descricao:
-      'Um encontro intimista de voz e violão. Canções autorais de Lia Maré e boas conversas no quintal da Casa Aurora.',
-    quando: '21 de novembro de 2026 • sábado, 19h',
-    ondeTitulo: 'Casa Aurora',
-    ondeEndereco: 'Rua Harmonia, 120 • Santa Tereza',
-    ondeCidade: 'Belo Horizonte, MG',
-    ingressoTitulo: 'Entrada gratuita',
-    ingressoDescricao: 'É só chegar e viver a cena daqui.',
-    imagem:
-      'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=1000&q=80',
-  };
+  evento?: DetalheEvento;
+  mensagem = '';
 
   ngOnInit(): void {
     const idParam = this.route.snapshot.paramMap.get('id');
-    if (idParam) {
-      this.evento.id = Number(idParam) || 1;
+    if (!idParam) {
+      this.mensagem = 'Não foi possível identificar o evento.';
+      return;
     }
+
+    this.eventoService.getEventoById(idParam).subscribe({
+      next: (evento) => {
+        this.evento = this.mapearEvento(evento, idParam);
+      },
+      error: () => {
+        this.mensagem = 'Não foi possível carregar os detalhes do evento.';
+      }
+    });
+  }
+
+  private mapearEvento(evento: Evento, id: string): DetalheEvento {
+    const data = new Date(`${evento.date}T00:00:00`);
+    const dataFormatada = data.toLocaleDateString('pt-BR', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+
+    return {
+      id,
+      titulo: evento.name,
+      artistaGenero: evento.genres.join(' • '),
+      descricao: evento.description,
+      quando: `${dataFormatada} • ${evento.time}`,
+      ondeTitulo: evento.venue,
+      ondeEndereco: evento.address,
+      ondeCidade: `${evento.city}, ${evento.state}`,
+      ingressoTitulo:
+        evento.price === 0
+          ? 'Entrada gratuita'
+          : new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(evento.price),
+      ingressoDescricao: evento.ticket_link || 'Consulte a organização para mais informações.',
+      imagem:
+        evento.cover ||
+        'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1000&q=80'
+    };
   }
 
   excluirEvento(): void {
-    const confirmar = confirm(`Desejas mesmo excluir o evento "${this.evento.titulo}"?`);
+    const confirmar = confirm(`Desejas mesmo excluir o evento "${this.evento?.titulo}"?`);
     if (confirmar) {
       this.router.navigate(['/eventos']);
     }
