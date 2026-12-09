@@ -13,7 +13,8 @@ import { Perfil } from './pages/perfil/perfil/perfil';
 import { EditarPerfil } from './pages/perfil/editar-perfil/editar-perfil';
 
 export const routes: Routes = [
-  { path: '', component: Home },
+  { path: '', component: Home, pathMatch: 'full' },
+  { path: 'home', redirectTo: '', pathMatch: 'full' },
   { path: 'artistas', component: Artistas },
   { path: 'artistas/novo', component: ArtistaFormulario },
   { path: 'artistas/:id/editar', component: ArtistaFormulario },
@@ -28,5 +29,5 @@ export const routes: Routes = [
   { path: 'cadastro', component: Cadastro },
   { path: 'perfil/editar', component: EditarPerfil },
   { path: 'perfil', component: Perfil },
-  { path: '**', redirectTo: '' }
+  { path: '**', redirectTo: '', pathMatch: 'full' }
 ];

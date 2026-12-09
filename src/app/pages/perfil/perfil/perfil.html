@@ -60,7 +60,7 @@
           <div class="row gap-4">
             @for (artista of liked_artists; track artista.id) {
             <div class="col-md-3">
-              <a class="widget-liked" [routerLink]="['/artistas/', artista.id ]">
+              <a class="widget-liked" [routerLink]="['/artistas', artista.id]">
                 <div class="row card-artist-liked">
                   <div class="widget-liked-image col-md-5 ">
                     <img class="rounded-circle" [src]="[]" alt="">

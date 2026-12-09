@@ -1,10 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { ArtistaService } from '../../services/artista';
+import { EventoService } from '../../services/evento';
+import { Artista } from '../../models/artista.model';
+import { Evento } from '../../models/evento.model';
 
 export interface ArtistaHome {
-  id: number;
+  id: string | number;
   nome: string;
   cidadeEstado: string;
   generoTag: string;
@@ -13,7 +17,7 @@ export interface ArtistaHome {
 }
 
 export interface EventoProximo {
-  id: number;
+  id: string | number;
   dia: string;
   mes: string;
   titulo: string;
@@ -42,6 +46,9 @@ export interface PublicacaoComunidade {
   styleUrl: './home.css',
 })
 export class Home implements OnInit {
+  private artistaService = inject(ArtistaService);
+  private eventoService = inject(EventoService);
+
   termoBusca: string = '';
   cidadeSelecionada: string = 'Belo Horizonte (MG)';
   generoSelecionado: string = 'Todos os gêneros';
@@ -60,52 +67,11 @@ export class Home implements OnInit {
     'Soul & R&B',
   ];
 
-  artistasDestaque: ArtistaHome[] = [
-    {
-      id: 1,
-      nome: 'Lia Maré',
-      cidadeEstado: 'Belo Horizonte (MG)',
-      generoTag: 'MPB • Folk',
-      categoriaRitmo: 'MPB & Brasilidades',
-      imagem:
-        'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=600&q=80',
-    },
-    {
-      id: 3,
-      nome: 'Caio Luz',
-      cidadeEstado: 'Belo Horizonte (MG)',
-      generoTag: 'Soul • R&B',
-      categoriaRitmo: 'Soul & R&B',
-      imagem:
-        'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80',
-    },
-  ];
-
+  artistasDestaque: ArtistaHome[] = [];
   artistasExibidos: ArtistaHome[] = [];
-
-  proximosRoles: EventoProximo[] = [
-    {
-      id: 1,
-      dia: '19',
-      mes: 'ABR',
-      titulo: 'Noite na Savassi',
-      localCidade: 'Savassi • BH',
-    },
-    {
-      id: 2,
-      dia: '24',
-      mes: 'ABR',
-      titulo: 'Encontro no Galpão',
-      localCidade: 'Santa Tereza • BH',
-    },
-    {
-      id: 3,
-      dia: '29',
-      mes: 'ABR',
-      titulo: 'Acústico na Praça',
-      localCidade: 'Centro • BH',
-    },
-  ];
+  proximosRoles: EventoProximo[] = [];
+  mensagemArtistas = '';
+  mensagemEventos = '';
 
   publicacoes: PublicacaoComunidade[] = [
     {
@@ -127,7 +93,71 @@ export class Home implements OnInit {
   ];
 
   ngOnInit(): void {
-    this.aplicarFiltros();
+    this.carregarArtistas();
+    this.carregarEventos();
+  }
+
+  private carregarArtistas(): void {
+    this.artistaService.getArtistas().subscribe({
+      next: (artistas) => {
+        this.artistasDestaque = artistas
+          .filter((artista): artista is Artista & { id: string | number } => artista.id !== undefined)
+          .map((artista) => this.mapearArtista(artista));
+        this.aplicarFiltros();
+      },
+      error: () => {
+        this.mensagemArtistas = 'Não foi possível carregar os artistas.';
+      }
+    });
+  }
+
+  private carregarEventos(): void {
+    this.eventoService.getEventos().subscribe({
+      next: (eventos) => {
+        this.proximosRoles = eventos
+          .filter((evento): evento is Evento & { id: string | number } => evento.id !== undefined)
+          .slice()
+          .sort((a, b) => a.date.localeCompare(b.date))
+          .slice(0, 3)
+          .map((evento) => this.mapearEvento(evento));
+      },
+      error: () => {
+        this.mensagemEventos = 'Não foi possível carregar os eventos.';
+      }
+    });
+  }
+
+  private mapearArtista(artista: Artista & { id: string | number }): ArtistaHome {
+    const categoriaRitmo = artista.genres.includes('MPB')
+      ? 'MPB & Brasilidades'
+      : artista.genres.some((genero) => ['Indie', 'Alternativo'].includes(genero))
+        ? 'Indie & Alternativo'
+        : artista.genres.some((genero) => ['Soul', 'R&B'].includes(genero))
+          ? 'Soul & R&B'
+          : artista.genres[0] || '';
+
+    return {
+      id: artista.id,
+      nome: artista.stage_name,
+      cidadeEstado: `${artista.city} (${artista.state})`,
+      generoTag: artista.genres.join(' • '),
+      categoriaRitmo,
+      imagem:
+        artista.photo ||
+        'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=600&q=80'
+    };
+  }
+
+  private mapearEvento(evento: Evento & { id: string | number }): EventoProximo {
+    const data = new Date(`${evento.date}T00:00:00`);
+
+    return {
+      id: evento.id,
+      dia: data.toLocaleDateString('pt-BR', { day: '2-digit' }),
+      mes: data.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '').toUpperCase(),
+      titulo: evento.name,
+      localCidade: `${evento.venue} • ${evento.city}`
+    };
   }
 
   aplicarFiltros(): void {

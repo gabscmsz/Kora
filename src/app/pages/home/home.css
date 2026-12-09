@@ -443,6 +443,8 @@
   display: flex;
   flex-direction: column;
   background-color: var(--bg-card);
+  color: inherit;
+  text-decoration: none;
 }
 
 .mini-img-wrap {
@@ -618,6 +620,19 @@
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.role-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.role-link:hover .role-info strong {
+  color: var(--wine);
 }
 
 .date-box {

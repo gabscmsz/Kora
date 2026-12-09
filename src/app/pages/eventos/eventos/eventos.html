@@ -135,7 +135,8 @@
           </h3>
 
           <div class="events-stack" *ngIf="eventosFiltrados.length > 0; else vazio">
-            <article class="event-card" *ngFor="let evento of eventosFiltrados">
+            <a class="event-card" *ngFor="let evento of eventosFiltrados"
+              [routerLink]="['/eventos', evento.id]">
               <div class="event-thumb">
                 <img [src]="evento.imagem" [alt]="evento.titulo" />
                 <div class="date-badge">
@@ -154,16 +155,18 @@
 
                 <div class="event-bottom-row">
                   <span class="price-pill">{{ evento.precoBadge }}</span>
-                  <a [routerLink]="['/eventos', evento.id]" class="view-event-link">
+                  <span class="view-event-link">
                     Ver evento →
-                  </a>
+                  </span>
                 </div>
               </div>
-            </article>
+            </a>
           </div>
 
           <ng-template #vazio>
-            <p class="empty-msg">Nenhum encontro encontrado para os filtros selecionados.</p>
+            <p class="empty-msg" [attr.role]="mensagem ? 'alert' : null">
+              {{ mensagem || 'Nenhum encontro encontrado para os filtros selecionados.' }}
+            </p>
           </ng-template>
 
           <p class="login-hint">

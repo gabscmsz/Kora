@@ -2,9 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { ArtistaService } from '../../../services/artista';
+import { Artista as ArtistaModel } from '../../../models/artista.model';
 
 export interface Artista {
-  id: number;
+  id: string | number;
   nome: string;
   cidade: string;
   estado: string;
@@ -23,6 +25,8 @@ export interface Artista {
   styleUrl: './artistas.css',
 })
 export class Artistas implements OnInit {
+  constructor(private artistaService: ArtistaService) {}
+
   termoBusca: string = '';
   cidadeSelecionada: string = 'Belo Horizonte (MG)';
   generoSelecionado: string = 'Todos os gêneros';
@@ -48,49 +52,62 @@ export class Artistas implements OnInit {
     { titulo: 'Soul & R&B', filtro: 'Soul & R&B' },
   ];
 
-  artistas: Artista[] = [
-    {
-      id: 1,
-      nome: 'Lia Maré',
-      cidade: 'Belo Horizonte',
-      estado: 'MG',
-      generoTag: 'MPB • Folk',
-      categoriaRitmo: 'MPB & Brasilidades',
-      bio: 'Canções sobre o que fica. Voz, violão e poesia nas noites mineiras.',
-      imagem:
-        'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=600&q=80',
-      destaque: true,
-    },
-    {
-      id: 2,
-      nome: 'Os Satélites',
-      cidade: 'Belo Horizonte',
-      estado: 'MG',
-      generoTag: 'Indie • Rock',
-      categoriaRitmo: 'Indie & Alternativo',
-      bio: 'Um som que encontra você fora da órbita do comum.',
-      imagem:
-        'https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=600&q=80',
-      destaque: false,
-    },
-    {
-      id: 3,
-      nome: 'Caio Luz',
-      cidade: 'Belo Horizonte',
-      estado: 'MG',
-      generoTag: 'Soul • R&B',
-      categoriaRitmo: 'Soul & R&B',
-      bio: 'Grooves quentes, histórias reais e uma voz inesquecível.',
-      imagem:
-        'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80',
-      destaque: true,
-    },
-  ];
+  artistas: Artista[] = [];
 
   artistasFiltrados: Artista[] = [];
+  mensagem = '';
 
   ngOnInit(): void {
-    this.filtrarArtistas();
+    this.artistaService.getArtistas().subscribe({
+      next: (artistas) => {
+        const artistasComId = artistas.filter(
+          (artista): artista is ArtistaModel & { id: string | number } => artista.id !== undefined
+        );
+        this.artistas = artistasComId.map((artista) => this.mapearArtista(artista));
+        this.cidades = [
+          'Todas as cidades',
+          ...new Set(this.artistas.map((artista) => `${artista.cidade} (${artista.estado})`))
+        ];
+        this.generos = [
+          'Todos os gêneros',
+          ...new Set(this.artistas.map((artista) => artista.categoriaRitmo))
+        ];
+        if (!this.cidades.includes(this.cidadeSelecionada)) {
+          this.cidadeSelecionada = 'Todas as cidades';
+        }
+        this.filtrarArtistas();
+      },
+      error: () => {
+        this.mensagem = 'Não foi possível carregar os artistas.';
+      }
+    });
+  }
+
+  private mapearArtista(artista: ArtistaModel & { id: string | number }): Artista {
+    const categoriaRitmo = this.categorizarGeneros(artista.genres);
+
+    return {
+      id: artista.id,
+      nome: artista.stage_name,
+      cidade: artista.city,
+      estado: artista.state,
+      generoTag: artista.genres.join(' • '),
+      categoriaRitmo,
+      bio: artista.bio,
+      imagem:
+        artista.photo ||
+        'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=600&q=80',
+      destaque: artista.likes > 0
+    };
+  }
+
+  private categorizarGeneros(generos: string[]): string {
+    if (generos.includes('MPB')) return 'MPB & Brasilidades';
+    if (generos.some((genero) => ['Indie', 'Alternativo'].includes(genero))) {
+      return 'Indie & Alternativo';
+    }
+    if (generos.some((genero) => ['Soul', 'R&B'].includes(genero))) return 'Soul & R&B';
+    return generos[0] || 'Outros';
   }
 
   filtrarArtistas(): void {
@@ -106,8 +123,9 @@ export class Artistas implements OnInit {
 
       const matchBusca =
         !this.termoBusca.trim() ||
-        artista.nome.toLowerCase().includes(this.termoBusca.toLowerCase()) ||
-        artista.generoTag.toLowerCase().includes(this.termoBusca.toLowerCase());
+        artista.nome.toLowerCase().includes(this.termoBusca.trim().toLowerCase()) ||
+        artista.generoTag.toLowerCase().includes(this.termoBusca.trim().toLowerCase()) ||
+        artista.bio.toLowerCase().includes(this.termoBusca.trim().toLowerCase());
 
       return matchCidade && matchGenero && matchBusca;
     });
